@@ -1,0 +1,25 @@
+partdown 3
+part "Atari 2600" {
+  color "#232221"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 346 mm in 277..415 mm "Breite"
+  param d = 232 mm in 186..278 mm "Tiefe"
+  param h = 89 mm in 71..107 mm "Höhe"
+  mass 2.1 kg
+  sketch seite on yz { profil = polygon([[-d / 2 + 10 mm, 0], [d / 2, 0], [d / 2, h], [d * 0.12, h], [d * 0.02, h * 0.72], [-d / 2 + 10 mm, h * 0.42]], corner: 3 mm) }
+  korpus = extrude(seite, w, both: true)
+  // Die Holzoptik ist die bekannte Blende an der Front.
+  sketch blende_plan on xz(d / 2 - 12 mm) { blende = rect(w, h * 0.42 - 6 mm, center: [0, h * 0.21], corner: 2 mm) }
+  blende = extrude(blende_plan, 12 mm)
+  sketch rippen_plan on xy(h) { rippen = repeat(rect(w - 24 mm, 3 mm), at: row(from: [0, d * 0.2], to: [0, d * 0.45], count: 6)) - rect(130 mm, 80 mm, center: [0, d * 0.33]) }
+  rippen = cut(rippen_plan, depth: 3 mm)
+  sketch schacht_plan on xy(h) { schacht = rect(108 mm, 24 mm, center: [0, d * 0.33], corner: 2 mm) }
+  schacht = cut(schacht_plan, depth: 14 mm)
+  sketch schalter_plan on xy(h * 0.5) { schalter = repeat(circle(d: 6 mm), at: [[-140 mm, -20 mm], [-104 mm, -20 mm], [104 mm, -20 mm], [140 mm, -20 mm]]) }
+  schalter = extrude(schalter_plan, h * 0.4)
+  color blende "#8a5a33"
+  color schalter "#c8cacc"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

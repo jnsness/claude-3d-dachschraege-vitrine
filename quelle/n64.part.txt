@@ -1,0 +1,22 @@
+partdown 3
+part "Nintendo 64" {
+  color "#3b3e44"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 260 mm in 208..312 mm "Breite"
+  param d = 190 mm in 152..228 mm "Tiefe"
+  param h = 73 mm in 58..88 mm "Höhe"
+  mass 1.1 kg
+  sketch side on yz { profil = polygon([[-d / 2, 0], [d / 2, 0], [d / 2, h * 0.75], [d / 4, h], [-d / 6, h], [-d / 2, h * 0.55]], corner: [3 mm, 3 mm, 12 mm, 20 mm, 20 mm, 10 mm]) }
+  korpus = extrude(side, w, both: true)
+  sketch slot_plan on xy(h) { schlitz = rect(118 mm, 24 mm, center: [0, 10 mm], corner: 3 mm) }
+  schlitz = cut(slot_plan, depth: 20 mm)
+  sketch ports on xz(d / 2) { buchsen = repeat(circle(d: 22 mm), at: row(from: [-84 mm, 18 mm], to: [84 mm, 18 mm], count: 4)) }
+  buchsen = cut(ports, depth: 4 mm)
+  sketch btn on xy(h * 0.6) { tasten = repeat(circle(d: 18 mm), at: [[-92 mm, -30 mm], [92 mm, -30 mm]]) }
+  knoepfe = extrude(btn, h * 0.36)
+  color buchsen "#8b8e94"
+  color knoepfe "#6d7077"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Stütze" {
+  material "Melamine-faced chipboard" (density: 680 kg/m3)
+  color "#f4f3ef"
+  made by saw then drill
+  or made by cnc_router
+
+  param h = 160 mm in 120..220 mm "Höhe"
+  param depth = 248 mm in 180..248 mm "Tiefe"
+  param t = 16 mm in 12..22 mm "Stärke"
+  param rand = 40 mm in 30..80 mm "Dübel vom Rand"
+  param duebel_d = 8 mm in 6..8 mm "Dübeldurchmesser"
+  param duebel_t = 22 mm in 18..30 mm "Tiefe der Dübellöcher"
+  // why: Zwei Stützen ergeben genau die Plattentiefe von 50 cm, die Werkskante zeigt nach vorn.
+  sketch plan on xy { outline = rect(t, depth, center: [0, -depth / 2]) }
+  brett = extrude(plan, h)
+  // Zwei Dübel von unten, damit die Stütze steckt und nicht nur klebt.
+  // why: 8 mm lassen in der 16-mm-Platte je Seite 4 mm stehen, das übliche Maß im Möbelbau.
+  duebelloecher = hole(brett.bottom, at: [[0 mm, -rand, 0 mm], [0 mm, rand - depth, 0 mm]], d: duebel_d, depth: duebel_t)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

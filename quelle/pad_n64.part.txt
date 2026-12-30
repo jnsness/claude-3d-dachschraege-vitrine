@@ -1,0 +1,33 @@
+partdown 3
+part "N64-Controller" {
+  color "#8d9096"
+  bought
+  designation ""
+  // rough: vereinfachte Form, liegt flach, ohne Kabel und Logos.
+  // Außenmaß 160 x 152 x 67 mm.
+  mass 0.2 kg
+  sketch plan on xy {
+  umriss = circle(d: 76 mm, center: [-42 mm, 38 mm]) + circle(d: 76 mm, center: [42 mm, 38 mm]) + rect(84 mm, 60 mm, center: [0 mm, 40 mm], corner: 1 mm) + rect(30 mm, 110 mm, center: [0 mm, -21 mm], corner: 14 mm) + rect(30 mm, 100 mm, center: [-60 mm, -8 mm], corner: 14 mm) + rect(30 mm, 100 mm, center: [60 mm, -8 mm], corner: 14 mm)
+  }
+  korpus = extrude(plan, 40 mm)
+  sketch stick_plan on xy(39 mm) { stick = circle(d: 16 mm, center: [0 mm, 18 mm]) }
+  stick = extrude(stick_plan, 28 mm)
+  sketch kreuz_plan on xy(39 mm) { kreuz = rect(22 mm, 7 mm, center: [-46 mm, 40 mm], corner: 1 mm) + rect(7 mm, 22 mm, center: [-46 mm, 40 mm], corner: 1 mm) }
+  kreuz = extrude(kreuz_plan, 5 mm)
+  sketch blau_plan on xy(39 mm) { blau = circle(d: 13 mm, center: [34 mm, 28 mm]) }
+  blau = extrude(blau_plan, 5 mm)
+  sketch gruen_plan on xy(39 mm) { gruen = circle(d: 13 mm, center: [22 mm, 42 mm]) }
+  gruen = extrude(gruen_plan, 5 mm)
+  sketch gelb_plan on xy(39 mm) { gelb = circle(d: 9 mm, center: [54 mm, 60 mm]) + circle(d: 9 mm, center: [54 mm, 40 mm]) + circle(d: 9 mm, center: [44 mm, 50 mm]) + circle(d: 9 mm, center: [64 mm, 50 mm]) }
+  gelb = extrude(gelb_plan, 5 mm)
+  sketch rot_plan on xy(39 mm) { rot = circle(d: 9 mm, center: [0 mm, 48 mm]) }
+  rot = extrude(rot_plan, 5 mm)
+  
+  color stick "#c9cbce"
+  color kreuz "#5a5d63"
+  color blau "#3558b0"
+  color gruen "#2f8f4e"
+  color gelb "#e2bd2f"
+  color rot "#c0392b"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

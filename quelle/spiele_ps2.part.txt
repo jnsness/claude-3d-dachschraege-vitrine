@@ -1,0 +1,23 @@
+partdown 3
+part "PS2-Spiele" {
+  color "#1b1d24"
+  bought
+  designation ""
+  // rough: eine Reihe Spiele als Block mit Fugen, ohne Bilder. Gewicht je Spiel geschätzt.
+  param n: count = 15 in 3..30 "Anzahl Spiele"
+  param dick = 15 mm in 9..22.5 mm "Dicke je Spiel"
+  param tief = 135 mm in 88..162 mm "Tiefe"
+  param hoch = 190 mm in 152..276 mm "Höhe"
+  mass 0.12 kg * n
+  let lang = n * dick
+  sketch plan on xy { umriss = rect(lang, tief) }
+  block = extrude(plan, hoch)
+  let fugen = row(from: [dick - lang / 2, 0], to: [lang / 2 - dick, 0], count: n - 1)
+  sketch oben_plan on block.top { fuge = repeat(rect(0.8 mm, tief), at: fugen) }
+  sketch vorn_plan on block.front { fuge = repeat(rect(0.8 mm, 2 * hoch), at: fugen) }
+  fugen_oben = cut(oben_plan, depth: 2 mm)
+  fugen_vorn = cut(vorn_plan, depth: 2 mm)
+  color block.top "#24262e"
+  color block.front "#2c3f86"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

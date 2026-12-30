@@ -1,0 +1,24 @@
+partdown 3
+part "Mega-Drive-Controller" {
+  color "#1f2022"
+  bought
+  designation ""
+  // rough: vereinfachte Form, liegt flach, ohne Kabel und Logos.
+  // Außenmaß 165 x 98 x 40 mm.
+  mass 0.16 kg
+  sketch plan on xy {
+  umriss = circle(d: 88 mm, center: [-38.5 mm, 5 mm]) + circle(d: 88 mm, center: [38.5 mm, 5 mm]) + rect(77 mm, 60 mm, center: [0 mm, 18 mm], corner: 6 mm) + rect(40 mm, 60 mm, center: [-60 mm, -19 mm], corner: 16 mm) + rect(40 mm, 60 mm, center: [60 mm, -19 mm], corner: 16 mm)
+  }
+  korpus = extrude(plan, 30 mm)
+  sketch kreuz_plan on xy(29 mm) { kreuz = circle(d: 32 mm, center: [-46 mm, 6 mm]) }
+  kreuz = extrude(kreuz_plan, 10 mm)
+  sketch knoepfe_plan on xy(29 mm) { knoepfe = circle(d: 14 mm, center: [22 mm, -4 mm]) + circle(d: 14 mm, center: [42 mm, 4 mm]) + circle(d: 14 mm, center: [62 mm, 14 mm]) }
+  knoepfe = extrude(knoepfe_plan, 7 mm)
+  sketch start_plan on xy(29 mm) { start = rect(18 mm, 7 mm, center: [30 mm, 30 mm], corner: 3 mm) }
+  start = extrude(start_plan, 5 mm)
+  
+  color kreuz "#3a3c40"
+  color knoepfe "#6a6d72"
+  color start "#d8dadc"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

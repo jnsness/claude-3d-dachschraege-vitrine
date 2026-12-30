@@ -1,0 +1,24 @@
+partdown 3
+part "GameCube" {
+  color "#5b4f9e"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 150 mm in 120..180 mm "Breite"
+  param d = 161 mm in 129..193 mm "Tiefe"
+  param h = 110 mm in 88..132 mm "Höhe"
+  mass 1.4 kg
+  sketch plan on xy { umriss = rect(w, d - 16 mm, center: [0, -8 mm], corner: 6 mm) }
+  korpus = extrude(plan, h)
+  weich = fillet(edges(korpus.top, korpus.sides), 4 mm)
+  sketch griff_plan on xy(h - 34 mm) { griff = rect(w * 0.86, 40 mm, center: [0, d / 2 - 20 mm], corner: 8 mm) - rect(w * 0.6, 12 mm, center: [0, d / 2 - 15 mm], corner: 3 mm) }
+  griff = extrude(griff_plan, 14 mm)
+  sketch deckel_plan on korpus.top { ring = circle(d: 116 mm, center: [0, -8 mm]) - circle(d: 108 mm, center: [0, -8 mm]) }
+  rille = cut(deckel_plan, depth: 1.5 mm)
+  sketch ports on korpus.front { buchsen = repeat(circle(d: 18 mm), at: row(from: [-48 mm, 30 mm], to: [48 mm, 30 mm], count: 4)) + rect(96 mm, 9 mm, center: [0, 62 mm], corner: 2 mm) }
+  buchsen = cut(ports, depth: 4 mm)
+  color griff "#b9bac4"
+  color buchsen "#c3c3cc"
+  color rille "#2e2a4d"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

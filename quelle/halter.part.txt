@@ -1,0 +1,17 @@
+partdown 3
+part "Scheibenhalter oben" {
+  material "Aluminum 6063" (density: 2700 kg/m3)
+  color "#c9ccd0"
+  made by saw then drill
+  or made by machine
+
+  param length = 25 mm in 20..30 mm "Länge"
+  param outer = 10 mm in 10..12 mm "Außenmaß"
+  param t = 1 mm in 1..1.5 mm "Wandstärke"
+  // Ein kurzes Stück derselben Schiene, senkrecht an der Seite des Sparrens.
+  sketch schnitt on xy { u = rect(outer, outer, center: [outer / 2, 0]) - rect(outer, outer - 2 * t, center: [outer / 2 + t, 0]) }
+  halter = extrude(schnitt, length)
+  // Eine Schraube genügt, die Scheibe selbst verhindert das Verdrehen.
+  schraube = hole(halter.left, at: [0, length / 2], d: 3.5 mm)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

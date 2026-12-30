@@ -1,0 +1,23 @@
+partdown 3
+part "Xbox 360" {
+  color "#e9e9e4"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 309 mm in 247..371 mm "Breite"
+  param d = 258 mm in 206..310 mm "Tiefe"
+  param h = 83 mm in 66..100 mm "Höhe"
+  mass 3.5 kg
+  sketch plan on yz { umriss = rect(d, h, center: [0, h / 2], corner: 8 mm) }
+  korpus = extrude(plan, w, both: true)
+  sketch lade_plan on xz(d / 2) { lade = rect(150 mm, 15 mm, center: [-40 mm, h * 0.62], corner: 2 mm) }
+  lade = cut(lade_plan, depth: 2 mm)
+  sketch knopf_plan on xz(d / 2) { ring = circle(d: 30 mm, center: [108 mm, h * 0.5]) }
+  ring = cut(knopf_plan, depth: 2 mm)
+  sketch gitter_plan on xy(h) { gitter = repeat(rect(3 mm, 130 mm), at: row(from: [60 mm, 20 mm], to: [130 mm, 20 mm], count: 8)) }
+  gitter = cut(gitter_plan, depth: 3 mm)
+  color lade "#c4c6c6"
+  color ring "#8cc152"
+  color gitter "#a9abaa"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

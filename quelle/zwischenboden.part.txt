@@ -1,0 +1,17 @@
+partdown 3
+part "Zwischenboden" {
+  // why: Übliche Richtwerte für Acryl, die Dauerlast ist im Belastungstest abgemindert.
+  material "Acrylic" (density: 1190 kg/m3, modulus: 3.2 GPa, yield: 65 MPa)
+  color "#dbeef2"
+  bought
+  designation "Acrylglas XT klar, {t:mm} mm, Zuschnitt {width:mm} x {depth:mm} mm, Kanten poliert"
+  or made by laser, material "Acrylic"
+
+  param width = 767 mm in 400..1000 mm "Breite"
+  param depth = 290 mm in 200..350 mm "Tiefe"
+  param t = 10 mm in 6..12 mm "Stärke"
+  // Liegt auf zwei Stützen. Die Sparren links und rechts halten ihn seitlich in der Spur.
+  sketch plan on xy { outline = rect(width, depth, center: [width / 2, -depth / 2]) }
+  platte = extrude(plan, t)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

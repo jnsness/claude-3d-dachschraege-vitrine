@@ -1,0 +1,14 @@
+partdown 3
+part "Game-Boy-Modul" {
+  color "#a9a9a6"
+  bought
+  designation ""
+  // rough: vereinfacht, ohne Aufkleber.
+  mass 0.03 kg
+  sketch plan on xy { umriss = rect(57 mm, 65 mm, corner: 2 mm) }
+  modul = extrude(plan, 8 mm)
+  sketch feld_plan on modul.top { feld = rect(42 mm, 36 mm, center: [0, -6 mm], corner: 2 mm) }
+  feld = cut(feld_plan, depth: 0.6 mm)
+  color feld "#6f8f5a"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

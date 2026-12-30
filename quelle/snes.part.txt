@@ -1,0 +1,26 @@
+partdown 3
+part "SNES (PAL)" {
+  color "#c9c8ce"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 200 mm in 160..240 mm "Breite"
+  param d = 242 mm in 194..290 mm "Tiefe"
+  param h = 72 mm in 58..86 mm "Höhe"
+  mass 1.1 kg
+  sketch plan on xy { umriss = rect(w, d, corner: 18 mm) }
+  korpus = extrude(plan, h * 0.68)
+  sketch buckel_plan on korpus.top { umriss = rect(w * 0.72, d * 0.86, corner: 14 mm) }
+  buckel = extrude(buckel_plan, h * 0.32)
+  weich = fillet(edges(buckel.end, buckel.sides), 5 mm)
+  sketch schacht_plan on buckel.top { schlitz = rect(130 mm, 20 mm, center: [0, 25 mm]) }
+  schacht = cut(schacht_plan, depth: 15 mm)
+  sketch tasten_plan on korpus.top { tasten = rect(16 mm, 34 mm, center: [-w * 0.43, -60 mm], corner: 3 mm) + rect(16 mm, 34 mm, center: [w * 0.43, -60 mm], corner: 3 mm) }
+  tasten = extrude(tasten_plan, 5 mm)
+  sketch ports on korpus.front { buchsen = rect(46 mm, 16 mm, center: [-35 mm, 22 mm], corner: 7 mm) + rect(46 mm, 16 mm, center: [35 mm, 22 mm], corner: 7 mm) }
+  buchsen = cut(ports, depth: 4 mm)
+  color tasten "#8a8894"
+  color schacht "#5d5b66"
+  color buchsen "#5d5b66"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

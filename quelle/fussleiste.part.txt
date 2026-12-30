@@ -1,0 +1,17 @@
+partdown 3
+part "Fußleiste an der Seitenwand (vorhanden)" {
+  material "MDF" (density: 750 kg/m3)
+  color "#f3f2ee"
+  bought
+  designation ""
+  // why: 6,5 cm hoch und 2 cm tief hat der Nutzer gemessen, die Leisten bleiben dran.
+  param h = 65 mm in 30..120 mm "Höhe"
+  param t = 20 mm in 8..30 mm "Tiefe"
+  param reach = 700 mm in 300..1500 mm "Gezeigte Länge"
+  param rafter_low = 15 mm in 0..60 mm "Sparrenunterkante an der Wand"
+  param slope: ratio = 0.69 in 0.3..1.5 "Steigung des Sparrens"
+  // rough: Hinten endet sie unter dem äußeren Sparren, der genaue Verlauf ist angenommen.
+  sketch side on yz { profil = polygon([[0, 0], [0, rafter_low - 1 mm], [-(h - rafter_low + 1 mm) / slope, h], [-reach, h], [-reach, 0]]) }
+  leiste = extrude(side, t)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

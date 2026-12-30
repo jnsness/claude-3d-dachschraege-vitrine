@@ -1,0 +1,391 @@
+{
+ "title": "Kabelweg zeigen",
+ "about": "Von der Steckdose vor der Vitrine durch Scheibe 1 bis zu Netzteil und Controller",
+ "show": "model",
+ "format": "4.161",
+ "headline": "Netzkabel: ab {kauf as length (cm):0}",
+ "note": "Schieb die Steckdose an der linken Wand. Aus den Maßen gerechnet, Netzteil mit dem Größtmaß, Controller laut Händlerangabe.",
+ "look": [
+  0.75,
+  -0.8,
+  0.55
+ ],
+ "hide": [
+  "wand_rechts",
+  "kniestock",
+  "decke",
+  "sparren_2",
+  "sparren_3",
+  "sparren_4",
+  "sparren_5",
+  "sockel",
+  "boden_rechts",
+  "schiene_rechts",
+  "halter",
+  "scheibe_2",
+  "scheibe_3",
+  "scheibe_4",
+  "atari",
+  "game_boy",
+  "gamecube",
+  "gamepad_wii_u",
+  "joystick_atari",
+  "mega_drive",
+  "modul_game_boy",
+  "n64",
+  "nunchuk",
+  "pad_gamecube",
+  "pad_mega_drive",
+  "pad_n64",
+  "pad_ps1",
+  "pad_ps2",
+  "pad_snes",
+  "pad_wii_u",
+  "pad_xbox",
+  "pad_xbox_360",
+  "ps1",
+  "ps2",
+  "snes",
+  "spiele_atari",
+  "spiele_game_boy",
+  "spiele_gamecube",
+  "spiele_mega_drive",
+  "spiele_n64",
+  "spiele_ps1",
+  "spiele_ps2",
+  "spiele_snes",
+  "spiele_wii",
+  "spiele_wii_u",
+  "spiele_xbox",
+  "spiele_xbox_360",
+  "wii",
+  "wii_remote",
+  "wii_u",
+  "xbox",
+  "xbox_360",
+  "licht_vorn_rechts",
+  "zwischenboden",
+  "stuetze",
+  "duebel",
+  "fussleiste_rechts"
+ ],
+ "faint": [
+  "sparren_1",
+  "scheibe_1",
+  "haube_seite",
+  "haube_front",
+  "haube_deckel"
+ ],
+ "inputs": [
+  "490 mm <= main.depth <= 510 mm",
+  "480 mm <= main.board <= 520 mm",
+  "3 mm <= main.luft <= 6 mm"
+ ],
+ "let": {
+  "xw": "wand_links.xmax",
+  "xk": "xw + main.leiste_t / 2",
+  "rahmen": "40 mm",
+  "vorn": "main.back_gap + main.board",
+  "ys": "250 mm - ab",
+  "kante": "250 mm - vorn",
+  "yc": "netzteil.ymin",
+  "oben": "boden_links.t + 6 mm",
+  "slope": "(main.rafter_high - main.rafter_low) / main.depth",
+  "frei_ab": "(scheibe_1.h - main.rafter_low) / slope",
+  "weg_frei": "ab - rahmen - frei_ab",
+  "netz": "hoch + yc - ys - boden_links.t + xn - xk",
+  "kauf": "ceil((netz + 200 mm) / 100 mm) * 100 mm",
+  "platz": "netzteil.ymin - haube_front.ymax",
+  "xn": "(netzteil.xmin + netzteil.xmax) / 2",
+  "yb": "netzteil.ymin - 45 mm",
+  "seitlich": "haube_seite.xmin - netzteil.xmax",
+  "auf": "main.leiste_h + 4 mm",
+  "kabelluft": "scheibe_1.zmin + scheibe_1.ecke_h - main.leiste_h"
+ },
+ "rows": [
+  {
+   "name": "Abstand zur Kniestockwand",
+   "slider": "ab",
+   "range": [
+    "600 mm",
+    "2500 mm"
+   ],
+   "start": "900 mm",
+   "step": "10 mm",
+   "shownAs": "length",
+   "color": "blue",
+   "note": "Von der niedrigen Wand hinten bis zur Mitte der Steckdose. Die Front steht bei {vorn as length (cm):0}."
+  },
+  {
+   "name": "Höhe über dem Boden",
+   "slider": "hoch",
+   "range": [
+    "110 mm",
+    "400 mm"
+   ],
+   "start": "300 mm",
+   "step": "10 mm",
+   "shownAs": "length",
+   "color": "blue",
+   "note": "Bis zur Mitte der Steckdose."
+  },
+  {
+   "name": "Scheibe kommt vorbei",
+   "value": "{weg_frei as length (mm):0}",
+   "warn": "0 mm - weg_frei",
+   "parts": [
+    "scheibe_1"
+   ],
+   "note": "Scheibe 1 hat nur {main.luft as length (mm):0} Luft zur Wand. Die Steckdose soll deshalb erst ab etwa {frei_ab + rahmen as length (cm):0} sitzen. Rot: Sie ist beim Herausnehmen im Weg."
+  },
+  {
+   "name": "Platz über der Fußleiste",
+   "value": "{kabelluft as length (mm):0}",
+   "parts": [
+    "scheibe_1",
+    "fussleiste_links"
+   ],
+   "color": "blue",
+   "note": "Das Kabel liegt oben auf der Fußleiste und läuft durch den Ausschnitt in Scheibe 1 ({scheibe_1.ecke_b as length (mm):0} × {scheibe_1.ecke_h as length (mm):0}). Er ist unten offen: erst das Kabel legen, dann die Scheibe darüber absenken."
+  },
+  {
+   "name": "Netzteil höchstens",
+   "value": "{netzteil.length as length (mm):0} × {netzteil.width as length (mm):0} × {netzteil.h as length (mm):0}",
+   "parts": [
+    "netzteil"
+   ],
+   "color": "green",
+   "zoom": true,
+   "note": "Größer passt es nicht mit genug Luft. Übliche 60-W-Geräte sind etwas kleiner."
+  },
+  {
+   "name": "Platz für den Gerätestecker",
+   "value": "{platz as length (mm):0}",
+   "parts": [
+    "netzteil",
+    "haube_front"
+   ],
+   "color": "orange",
+   "note": "Zwischen Netzteil und Haubenfront, für Stecker und Kabelbogen."
+  },
+  {
+   "name": "Luft neben dem Netzteil",
+   "value": "{seitlich as length (mm):0}",
+   "parts": [
+    "netzteil",
+    "haube_seite"
+   ],
+   "color": "orange",
+   "note": "Bis zur gelochten Seite. Hinten ist die Haube offen."
+  }
+ ],
+ "marks": [
+  {
+   "from": [
+    "xw",
+    "-450 mm",
+    "480 mm"
+   ],
+   "to": [
+    "xw",
+    "-850 mm",
+    "480 mm"
+   ],
+   "text": "Wand geht weiter",
+   "color": "gray"
+  },
+  {
+   "at": [
+    "xw + 5 mm",
+    "ys",
+    "hoch + rahmen"
+   ],
+   "text": "Steckdose",
+   "color": "blue"
+  },
+  {
+   "at": [
+    "xw + 15 mm",
+    "kante",
+    "auf + 8 mm"
+   ],
+   "text": "Kabel durch den Ausschnitt",
+   "color": "blue"
+  }
+ ],
+ "maps": [
+  {
+   "name": "Kabelweg",
+   "value": "1",
+   "shownAs": "ratio",
+   "range": [
+    0,
+    1
+   ],
+   "slice": [
+    [
+     "xw + 4 mm",
+     "ys - rahmen",
+     "hoch - rahmen"
+    ],
+    [
+     "xw + 4 mm",
+     "ys + rahmen",
+     "hoch + rahmen"
+    ]
+   ],
+   "colors": "#2f6fd6",
+   "over": true
+  },
+  {
+   "name": "Kabelweg",
+   "value": "1",
+   "shownAs": "ratio",
+   "range": [
+    0,
+    1
+   ],
+   "slice": [
+    [
+     "xw + 12 mm",
+     "ys - 8 mm",
+     "auf"
+    ],
+    [
+     "xw + 12 mm",
+     "ys + 8 mm",
+     "hoch"
+    ]
+   ],
+   "colors": "#2f6fd6",
+   "over": true
+  },
+  {
+   "name": "Kabelweg",
+   "value": "1",
+   "shownAs": "ratio",
+   "range": [
+    0,
+    1
+   ],
+   "slice": [
+    [
+     "xk - 5 mm",
+     "ys",
+     "auf"
+    ],
+    [
+     "xk + 5 mm",
+     "kante",
+     "auf"
+    ]
+   ],
+   "colors": "#2f6fd6",
+   "over": true
+  },
+  {
+   "name": "Kabelweg",
+   "value": "1",
+   "shownAs": "ratio",
+   "range": [
+    0,
+    1
+   ],
+   "slice": [
+    [
+     "xk - 5 mm",
+     "kante",
+     "auf"
+    ],
+    [
+     "xk + 5 mm",
+     "yb",
+     "auf"
+    ]
+   ],
+   "colors": "#2f6fd6",
+   "over": true
+  },
+  {
+   "name": "Kabelweg",
+   "value": "1",
+   "shownAs": "ratio",
+   "range": [
+    0,
+    1
+   ],
+   "slice": [
+    [
+     "xk - 5 mm",
+     "yb - 5 mm",
+     "auf"
+    ],
+    [
+     "xn",
+     "yb + 5 mm",
+     "auf"
+    ]
+   ],
+   "colors": "#2f6fd6",
+   "over": true
+  },
+  {
+   "name": "Kabelweg",
+   "value": "1",
+   "shownAs": "ratio",
+   "range": [
+    0,
+    1
+   ],
+   "slice": [
+    [
+     "xn - 5 mm",
+     "yb",
+     "oben"
+    ],
+    [
+     "xn + 5 mm",
+     "yc",
+     "oben"
+    ]
+   ],
+   "colors": "#2f6fd6",
+   "over": true
+  },
+  {
+   "name": "Kabelweg",
+   "value": "1",
+   "shownAs": "ratio",
+   "range": [
+    0,
+    1
+   ],
+   "slice": [
+    [
+     "xn - 5 mm",
+     "yb",
+     "oben"
+    ],
+    [
+     "xn + 5 mm",
+     "yb",
+     "auf"
+    ]
+   ],
+   "colors": "#2f6fd6",
+   "over": true
+  }
+ ],
+ "flows": [
+  {
+   "path": [
+    "xk",
+    "ys + (yb - ys) * t",
+    "auf + 3 mm + (u - 0.5) * 6 mm"
+   ],
+   "speed": "0.3 m/s",
+   "lines": 6,
+   "color": "orange"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine unter der Dachschräge</title>
+<meta name="description" content="Vitrine für Retro-Konsolen im Kniestock: 3D-Modell, Bauanleitung, Bestellmaße und Dateien.">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <h1>Vitrine unter der Dachschräge</h1>
+  <p>Ein beleuchteter Schaukasten für Retro-Konsolen im Kniestock, 3,58 m breit. Zum Ansehen, Nachbauen und Herunterladen.</p>
+</header>
+<nav aria-label="Inhalt"><a href="#modell">3D-Modell</a><a href="#masse">Bestellmaße</a><a href="#zuschnitt">Zuschnitt</a><a href="#einkauf">Einkauf</a><a href="#anleitung">Anleitung</a><a href="#dateien">Dateien</a></nav>
+
+<section id="modell" class="modell">
+  <div id="buehne"><canvas id="bild" aria-label="Drehbares 3D-Modell der Vitrine"></canvas><p id="status" role="status">Modell wird geladen …</p><output id="teil" hidden></output></div>
+  <div class="bedienung">
+    <fieldset><legend>Ansicht</legend>
+      <button data-blick="vorn">Vorn</button><button data-blick="schraeg">Schräg</button><button data-blick="oben">Oben</button><button data-blick="seite">Seite</button></fieldset>
+    <fieldset><legend>Sichtbar</legend>
+      <label><input type="checkbox" data-gruppe="raum" checked> Raum</label>
+      <label><input type="checkbox" data-gruppe="scheiben" checked> Frontscheiben</label>
+      <label><input type="checkbox" data-gruppe="sammlung" checked> Sammlung</label></fieldset>
+    <fieldset><legend>Licht</legend>
+      <label><input type="checkbox" id="licht" checked> Eingeschaltet</label>
+      <label class="regler">Farbe <input type="range" id="kelvin" min="2700" max="6500" step="100" value="3000"> <output id="kelvinwert"></output></label></fieldset>
+    <fieldset class="bau"><legend>Aufbau</legend>
+      <button id="zurueck" aria-label="Schritt zurück">←</button><span id="schrittname">Fertig aufgebaut</span><button id="weiter" aria-label="Schritt weiter">→</button><button id="fertig">Alles zeigen</button></fieldset>
+  </div>
+  <p class="klein">Ziehen dreht, zwei Finger oder Mausrad zoomen, rechte Maustaste verschiebt. Ein Klick auf ein Teil zeigt Name und Maße. Das Licht ist eine Näherung.</p>
+</section>
+
+<main>
+  <section id="masse"><h2>Bestellmaße</h2>
+    <p class="wichtig"><strong>Vorläufig.</strong> Die Maße gelten für die bisher gemessene Nische. Vor dem Bestellen nachmessen und jede Scheibe aus Pappe testen.</p>
+    <h3>Frontscheiben</h3>
+    <p>Acrylglas XT klar, 5 mm, Kanten poliert, Innenecken mit 5 mm Radius. Ansicht von vorn, Maße in mm.</p>
+    <div id="zeichnungen"></div>
+    <div class="tabelle"><table id="t-scheiben"></table></div>
+    <h3>Zwischenböden</h3>
+    <p>Acrylglas XT klar, 10 mm, rechteckig, Kanten poliert.</p>
+    <div class="tabelle"><table id="t-boeden"></table></div>
+  </section>
+  <section id="zuschnitt"><h2>Zuschnitt</h2><div class="tabelle"><table id="t-zuschnitt"></table></div><ol id="l-zuschnitt" class="schritte"></ol></section>
+  <section id="einkauf"><h2>Einkauf</h2><ul id="l-kaufen" class="liste"></ul><h3>Werkzeug</h3><ul id="l-werkzeug"></ul></section>
+  <section id="anleitung"><h2>Anleitung</h2><h3>Vorher</h3><ol id="l-vorher" class="schritte"></ol><h3>Zusammenbau</h3><ol id="l-schritte" class="schritte"></ol></section>
+  <section id="sicherheit"><h2>Grenzen des Entwurfs</h2>
+    <ul>
+      <li>Höchstens 8 kg je Zwischenboden. Die Belastung ist nur am Computer geschätzt, nicht am gebauten Stück geprüft. Kleber, Dübel und Kippen sind darin nicht enthalten.</li>
+      <li>Nur ein fertiges Netzteil mit eigenem Kabel verwenden und nichts an 230 V selbst anschließen.</li>
+      <li>Die Wärme in der Technikhaube ist nicht berechnet. Darum gehört der zweistündige Test zur Anleitung.</li>
+      <li>Die Sparren tragen das Dach: nicht einkerben und nicht ansägen.</li>
+      <li>Vor dem Bauen sollte eine fachkundige Person den Entwurf prüfen.</li>
+    </ul></section>
+  <section id="dateien"><h2>Dateien</h2>
+    <ul class="liste">
+      <li><a href="downloads/vitrine.step" download>vitrine.step</a> <span>ganzes Modell für CAD-Programme</span></li>
+      <li><a href="downloads/vitrine.stl" download>vitrine.stl</a> <span>ganzes Modell als Netz, in mm</span></li>
+      <li><a href="modell.glb" download>modell.glb</a> <span>farbiges Modell für 3D-Betrachter und Blender</span></li>
+      <li><a href="downloads/scheibe-1.dxf" download>Scheibe 1</a>, <a href="downloads/scheibe-2.dxf" download>2</a>, <a href="downloads/scheibe-3.dxf" download>3</a>, <a href="downloads/scheibe-4.dxf" download>4</a> <span>Umrisse als DXF in mm, für den Zuschnitt</span></li>
+      <li><a href="downloads/schablonen-technikhaube.pdf">schablonen-technikhaube.pdf</a> <span>Bohrschablonen in Originalgröße, mit 100 % drucken (Text englisch)</span></li>
+    </ul></section>
+</main>
+<footer><p>Entworfen mit Claude. 3D-Darstellung mit <a href="vendor/LICENSE">three.js (MIT)</a>. Konsolennamen gehören ihren Inhabern, die Modelle sind vereinfachte Nachbildungen.</p></footer>
+<script type="module" src="seite.js"></script>
+</body>
+</html>

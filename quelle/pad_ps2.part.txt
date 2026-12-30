@@ -1,0 +1,33 @@
+partdown 3
+part "DualShock 2 (PS2)" {
+  color "#1d1e21"
+  bought
+  designation ""
+  // rough: vereinfachte Form, liegt flach, ohne Kabel und Logos.
+  // Außenmaß 157 x 95 x 55 mm.
+  mass 0.19 kg
+  sketch plan on xy {
+  umriss = circle(d: 56 mm, center: [-48 mm, 17 mm]) + circle(d: 56 mm, center: [48 mm, 17 mm]) + rect(96 mm, 46 mm, center: [0 mm, 18 mm], corner: 4 mm) + rect(34 mm, 80 mm, center: [-61.5 mm, -7.5 mm], corner: 15 mm) + rect(34 mm, 80 mm, center: [61.5 mm, -7.5 mm], corner: 15 mm)
+  }
+  korpus = extrude(plan, 36 mm)
+  sketch sticks_plan on xy(35 mm) { sticks = circle(d: 20 mm, center: [-24 mm, 2 mm]) + circle(d: 20 mm, center: [24 mm, 2 mm]) }
+  sticks = extrude(sticks_plan, 20 mm)
+  sketch kreuz_plan on xy(35 mm) { kreuz = rect(24 mm, 7 mm, center: [-49 mm, 20 mm], corner: 1 mm) + rect(7 mm, 24 mm, center: [-49 mm, 20 mm], corner: 1 mm) }
+  kreuz = extrude(kreuz_plan, 5 mm)
+  sketch gruen_plan on xy(35 mm) { gruen = circle(d: 10 mm, center: [49 mm, 31 mm]) }
+  gruen = extrude(gruen_plan, 5 mm)
+  sketch rot_plan on xy(35 mm) { rot = circle(d: 10 mm, center: [60 mm, 20 mm]) }
+  rot = extrude(rot_plan, 5 mm)
+  sketch blau_plan on xy(35 mm) { blau = circle(d: 10 mm, center: [49 mm, 9 mm]) }
+  blau = extrude(blau_plan, 5 mm)
+  sketch rosa_plan on xy(35 mm) { rosa = circle(d: 10 mm, center: [38 mm, 20 mm]) }
+  rosa = extrude(rosa_plan, 5 mm)
+  
+  color sticks "#4a4d53"
+  color kreuz "#4a4d53"
+  color gruen "#3a9d7c"
+  color rot "#cf4f4a"
+  color blau "#6f8fd0"
+  color rosa "#cf8bb5"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

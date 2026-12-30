@@ -1,0 +1,78 @@
+{
+ "title": "Hand stützt sich auf",
+ "format": "5.163",
+ "target": 2,
+ "maxDeflection": "8 mm",
+ "body": "zwischenboden_2",
+ "inputs": [
+  "main.einzug",
+  "main.luft",
+  "main.boden_t",
+  "main.boden_tief",
+  "100 N",
+  "2 * 4 kg * gravity"
+ ],
+ "partMaterial": "Acrylic",
+ "madeFor": {
+  "loads": "source=daa4rxx2166136261;axis=z;parts=016qr,1,0 1atg6,1,0 1w6w1,2,0 3haqp,2,0 482gz,1,0 5lixk,1,0 6h6uo,8,0 6ou1j,1,0 6y57s,8,2 9m6tk,2,0 b1ed8,2,0 b4gxv,3,0 b71xu,1,0 bfj5z,1,0 bvb0c,2,0 c877p,2,0 ciyjb,1,0 cjgpt,1,0 cy2xh,1,1 erg49,1,1 f3cst,3,0 f6xez,1,0 fvlcb,2,1 g6ncp,2,0 gwj73,2,0 gyxuw,2,0 hi3em,1,1 j4xii,1,1 j6hjf,1,0 j7k3j,1,0 jpjz8,1,0 kvv48,1,0 lgber,2,0 lk5ja,1,0 lvkre,1,0 m3lwn,16,0 n83ex,2,0 oxdgk,1,0 p4dsa,1,0 qwvq4,2,0 rem4k,4,0 rw21q,2,0 so7lq,1,0 st9nb,1,0 t0gv1,2,0 tizlk,1,0 v98z4,2,0 vhv8e,2,0 w1xbh,2,0 wd8cf,2,0 x2i4x,1,0 x6ytb,1,0 x9hu2,1,0 xe86x,5,2 xokse,2,0 xwex3,4,0 y72dz,1,0 z6h37,2,2 znwhm,2,0;6y57s:contact=0,767,172,579,188,595 -290,0,-269,-269,-21,-21 0,10,0,0,0,0;cy2xh:contact=0,767,6.5,96.5 -290,0,-266,-236 0,10,10,10;erg49:contact=0,767,596.5,746.5 -290,0,-286.5,-125.5 0,10,10,10;fvlcb:contact=0,767,176.5,316.5 -290,0,-285,-185 0,10,10,10;hi3em:contact=0,767,4,349 -290,0,-149.5,-22.5 0,10,10,10;j4xii:contact=0,767,359,584 -290,0,-287.5,-152.5 0,10,10,10;xe86x:contact=0,767,0,767,0,767 -290,0,-290,-290,0,0 0,10,0,0,10,10;z6h37:contact=0,767,105,105,162,162 -290,0,-284.5,-216.5,-219.5,-151.5 0,10,10,10,10,10;6y57s:material=Melamine-faced chipboard;main.einzug @ main.einzug:mm1:180 @ main.einzug=180;main.luft @ main.luft:mm1:4 @ main.luft=4;main.boden_t @ main.boden_t:mm1:10 @ main.boden_t=10;main.boden_tief @ main.boden_tief:mm1:290 @ main.boden_tief=290;100 N @  @ 100=100;2 * 4 kg * gravity @  @ ((2*4000*9806.65)/1000000)=78.4532;j4xii:layout=42800,0,471.5,-220,105,767,290,10;#=18jgofb",
+  "touches": "0=1;0:6y57s=1;1=1;1:6y57s=1;2=1;2:j4xii=1;3=1;3:j4xii=1",
+  "strength": "formed=Bought;settings=1o5yncp;layers=;figures=1333877559;yield=65",
+  "answer": "source=daa4rxx2166136261;axis=z;solid=464573380;strength=105728961;up=[0,0,1];asked=3670358779;seconds=2",
+  "edges": "xn5qc2=x 172~188 0~767 near min:0 max:767,y -269~-21 -290~0 middle min:-290 max:0;1bu7fxd=x 579~595 0~767 near max:767 min:0,y -269~-21 -290~0 middle min:-290 max:0;1g19ygh=x 383~383 0~767 middle min:0 max:767,y -265~-265 -290~0 near min:-290 max:0,z 10~10 10~10 near min:10 min:10;13rcf38=x 383~383 0~767 middle min:0 max:767,y -220~-220 -290~0 near min:-290 max:0,z 10~10 10~10 near min:10 min:10"
+ },
+ "partBox": [
+  [0,-290,0],
+  [767,0,10]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "allowances": [
+  {
+   "name": "Kanten und Alterung",
+   "strength": 0.6,
+   "stiffness": 0.8
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Stütze links",
+   "faces": [
+    "platte flat [0,0,-1] from [0,-290,0] to [767,0,0] 0t7z-lpm3-100-@fi29"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["172 mm","188 mm"],
+    "y": ["-269 mm","-21 mm"]
+   }
+  },
+  {
+   "name": "Stütze rechts",
+   "faces": [
+    "platte flat [0,0,-1] from [0,-290,0] to [767,0,0] 0t7z-lpm3-100-@fi29"
+   ],
+   "rests": true,
+   "between": {
+    "x": ["579 mm","595 mm"],
+    "y": ["-269 mm","-21 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hand vorn",
+   "faces": [
+    "platte flat [0,0,1] from [0,-290,10] to [767,0,10] 0t7z-lpm3-100-@7m0g"
+   ],
+   "spot": ["383 mm","-265 mm","10 mm"],
+   "force": [0,0,"-100 N"]
+  },
+  {
+   "name": "Sammlung",
+   "faces": [
+    "platte flat [0,0,1] from [0,-290,10] to [767,0,10] 0t7z-lpm3-100-@7m0g"
+   ],
+   "spot": ["383 mm","-220 mm","10 mm"],
+   "force": [0,0,"-78.4532 N"]
+  }
+ ]
+}

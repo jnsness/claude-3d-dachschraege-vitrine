@@ -1,0 +1,12 @@
+partdown 3
+part "Kniestockwand (vorhanden)" {
+  material "Plaster" (density: 1200 kg/m3)
+  color "#eceae4"
+  bought
+  designation ""
+  param width = 3635 mm in 2000..5000 mm "Breite"
+  param h = 235 mm in 100..500 mm "Höhe"
+  sketch plan on xy { outline = rect(width, 20 mm, center: [width / 2, 10 mm]) }
+  wand = extrude(plan, h)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

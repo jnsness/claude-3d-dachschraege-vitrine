@@ -1,0 +1,29 @@
+partdown 3
+part "Bodenplatte" {
+  material "Melamine-faced chipboard" (density: 680 kg/m3)
+  color "#f4f3ef"
+  made by saw then drill
+  or made by cnc_router
+
+  param length = 1788 mm in 1000..2000 mm "Länge"
+  param t = 16 mm in 12..22 mm "Plattenstärke"
+  // why: 500 mm ist die fertige Plattenbreite, so entfällt ein Längsschnitt.
+  param width = 500 mm in 300..600 mm "Tiefe der Platte"
+  param back_gap = 20 mm in 15..60 mm "Abstand zur Wand"
+  param s1 = 270 mm in 60..1700 mm "Stütze 1 ab linkem Ende"
+  param s2 = 650 mm in 60..1700 mm "Stütze 2 ab linkem Ende"
+  param s3 = 1137 mm in 60..1700 mm "Stütze 3 ab linkem Ende"
+  param s4 = 1544 mm in 60..1750 mm "Stütze 4 ab linkem Ende"
+  param hinten = 171 mm in 100..400 mm "Hintere Dübel ab Wand"
+  param vorn = 339 mm in 200..480 mm "Vordere Dübel ab Wand"
+  param duebel_d = 8 mm in 6..8 mm "Dübeldurchmesser"
+  param duebel_t = 10 mm in 8..11 mm "Tiefe der Dübellöcher"
+
+  // Eine gerade Platte ohne Nut, Werkskante nach vorn.
+  sketch plan on xy { outline = rect(length, width, center: [length / 2, -back_gap - width / 2]) }
+  platte = extrude(plan, t)
+  // Hier stecken die Dübel der Stützen.
+  // why: 10 mm tief, darunter bleiben 6 mm Platte stehen, damit der Bohrer nicht durchkommt.
+  duebelloecher = hole(platte.top, at: [[s1, -hinten, t], [s1, -vorn, t], [s2, -hinten, t], [s2, -vorn, t], [s3, -hinten, t], [s3, -vorn, t], [s4, -hinten, t], [s4, -vorn, t]], d: duebel_d, depth: duebel_t)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

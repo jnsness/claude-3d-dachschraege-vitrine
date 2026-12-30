@@ -1,0 +1,15 @@
+partdown 3
+part "LED-Controller" {
+  mass 80 g
+  color "#e9e9e6"
+  bought
+  designation "Gledopto GL-C-008P (Zigbee, RGB+CCT)"
+  // rough: laut Händler 89 x 48 x 23,5 mm. Am echten Gerät nachmessen.
+  param length = 89 mm in 40..110 mm "Länge"
+  param width = 48 mm in 20..60 mm "Höhe an der Wand"
+  param t = 23.5 mm in 10..30 mm "Dicke"
+  // Hochkant an die linke Wand geklebt, knapp über der Fußleiste.
+  sketch plan on yz { outline = rect(length, width, center: [length / 2, width / 2], corner: 4 mm) }
+  gehaeuse = extrude(plan, t)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

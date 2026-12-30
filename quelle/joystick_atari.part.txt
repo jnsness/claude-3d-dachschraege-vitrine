@@ -1,0 +1,22 @@
+partdown 3
+part "Atari-Joystick" {
+  color "#1f1f20"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 102 mm in 82..122 mm "Breite"
+  param d = 102 mm in 82..122 mm "Tiefe"
+  param h = 127 mm in 102..152 mm "Höhe"
+  mass 0.25 kg
+  sketch plan on xy { umriss = rect(w, d, corner: 8 mm) }
+  sockel = extrude(plan, 38 mm)
+  sketch balg_plan on sockel.top { balg = circle(d: 46 mm) }
+  balg = extrude(balg_plan, 14 mm)
+  sketch hebel_plan on sockel.top { hebel = circle(d: 20 mm) }
+  hebel = extrude(hebel_plan, h - 38 mm)
+  kuppe = fillet(edges(hebel.end, hebel.sides), 6 mm)
+  sketch taste_plan on sockel.top { taste = circle(d: 17 mm, center: [-w / 2 + 16 mm, d / 2 - 16 mm]) }
+  taste = extrude(taste_plan, 5 mm)
+  color taste "#d9502e"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

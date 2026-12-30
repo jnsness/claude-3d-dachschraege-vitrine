@@ -1,0 +1,27 @@
+partdown 3
+part "Game Boy" {
+  color "#c4c3bb"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos.
+  param w = 90 mm in 72..108 mm "Breite"
+  param d = 32 mm in 26..38 mm "Tiefe"
+  param h = 148 mm in 118..178 mm "Höhe"
+  mass 0.3 kg
+  // Steht aufrecht, der Bildschirm zeigt nach vorn.
+  sketch front_plan on xz { umriss = rect(w, h, center: [0, h / 2], corner: [4 mm, 18 mm, 4 mm, 4 mm]) }
+  korpus = extrude(front_plan, d - 4 mm, both: true)
+  sketch rahmen_plan on xz(d / 2 - 2 mm) { rahmen = rect(76 mm, 58 mm, center: [0, h * 0.72], corner: 5 mm) }
+  rahmen = cut(rahmen_plan, depth: 1.5 mm)
+  sketch bild_plan on xz(d / 2 - 3.5 mm) { bild = rect(47 mm, 43 mm, center: [0, h * 0.72]) }
+  bild = cut(bild_plan, depth: 1 mm)
+  sketch kreuz_plan on xz(d / 2 - 3 mm) { kreuz = rect(22 mm, 7 mm, center: [-25 mm, h * 0.36]) + rect(7 mm, 22 mm, center: [-25 mm, h * 0.36]) }
+  kreuz = extrude(kreuz_plan, 3 mm)
+  sketch knopf_plan on xz(d / 2 - 3 mm) { knoepfe = circle(d: 11 mm, center: [16 mm, h * 0.33]) + circle(d: 11 mm, center: [32 mm, h * 0.38]) }
+  knoepfe = extrude(knopf_plan, 3 mm)
+  color rahmen "#6b6c78"
+  color bild "#8b9a34"
+  color kreuz "#26272b"
+  color knoepfe "#8c2a55"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

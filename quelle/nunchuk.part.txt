@@ -1,0 +1,18 @@
+partdown 3
+part "Nunchuk" {
+  color "#f2f3f3"
+  bought
+  designation ""
+  // rough: vereinfachte Form, liegt flach, ohne Kabel und Logos.
+  // Außenmaß 113 x 38 x 37 mm.
+  mass 0.1 kg
+  sketch plan on xy {
+  umriss = circle(d: 38 mm, center: [-37.5 mm, 0 mm]) + polygon([[-37.5 mm, -19 mm], [48 mm, -11 mm], [56.5 mm, 0 mm], [48 mm, 11 mm], [-37.5 mm, 19 mm]])
+  }
+  korpus = extrude(plan, 28 mm)
+  sketch stick_plan on xy(27 mm) { stick = circle(d: 16 mm, center: [-37 mm, 0 mm]) }
+  stick = extrude(stick_plan, 10 mm)
+  
+  color stick "#d0d4d6"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

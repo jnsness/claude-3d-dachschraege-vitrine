@@ -1,0 +1,33 @@
+partdown 3
+part "Xbox-Controller" {
+  color "#26292a"
+  bought
+  designation ""
+  // rough: vereinfachte Form, liegt flach, ohne Kabel und Logos.
+  // Außenmaß 178 x 140 x 69 mm.
+  mass 0.55 kg
+  sketch plan on xy {
+  umriss = circle(d: 71.3 mm, center: [-52.9 mm, 20.7 mm]) + circle(d: 71.3 mm, center: [52.9 mm, 20.7 mm]) + rect(105.8 mm, 62.099999999999994 mm, center: [0 mm, 23.0 mm], corner: 4 mm) + rect(43.699999999999996 mm, 136 mm, center: [-67.15 mm, 0 mm], corner: 16 mm) + rect(43.699999999999996 mm, 136 mm, center: [67.15 mm, 0 mm], corner: 16 mm) + rect(69.0 mm, 70.0 mm, center: [0 mm, 35.0 mm], corner: 4 mm)
+  }
+  korpus = extrude(plan, 45 mm)
+  sketch sticks_plan on xy(44 mm) { sticks = circle(d: 20 mm, center: [-55.199999999999996 mm, 29.9 mm]) + circle(d: 20 mm, center: [27.599999999999998 mm, 0 mm]) }
+  sticks = extrude(sticks_plan, 25 mm)
+  sketch kreuz_plan on xy(44 mm) { kreuz = rect(22 mm, 7 mm, center: [-27.599999999999998 mm, 0 mm], corner: 1 mm) + rect(7 mm, 22 mm, center: [-27.599999999999998 mm, 0 mm], corner: 1 mm) }
+  kreuz = extrude(kreuz_plan, 5 mm)
+  sketch gruen_plan on xy(44 mm) { gruen = circle(d: 11 mm, center: [55.199999999999996 mm, 16.099999999999998 mm]) }
+  gruen = extrude(gruen_plan, 6 mm)
+  sketch rot_plan on xy(44 mm) { rot = circle(d: 11 mm, center: [69.0 mm, 29.9 mm]) }
+  rot = extrude(rot_plan, 6 mm)
+  sketch blau_plan on xy(44 mm) { blau = circle(d: 11 mm, center: [41.4 mm, 29.9 mm]) }
+  blau = extrude(blau_plan, 6 mm)
+  sketch gelb_plan on xy(44 mm) { gelb = circle(d: 11 mm, center: [55.199999999999996 mm, 43.699999999999996 mm]) }
+  gelb = extrude(gelb_plan, 6 mm)
+  
+  color sticks "#55585c"
+  color kreuz "#7d8084"
+  color gruen "#4ea64b"
+  color rot "#c0392b"
+  color blau "#3465b8"
+  color gelb "#e2b92f"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Technikhaube, Seite" {
+  material "Melamine-faced chipboard" (density: 680 kg/m3)
+  color "#f4f3ef"
+  made by saw then drill
+  or made by cnc_router
+
+  param length = 260 mm in 200..320 mm "Tiefe der Haube"
+  param h = 110 mm in 70..130 mm "Höhe"
+  param t = 16 mm in 12..22 mm "Stärke"
+  param loch = 12 mm in 8..15 mm "Lüftungslöcher"
+  // Steht rechts neben Netzteil und Controller, Werkskante nach vorn.
+  sketch plan on yz { outline = rect(length, h, center: [length / 2, h / 2]) }
+  brett = extrude(plan, t)
+  // why: Unten strömt kühle Luft ein, oben und hinten warme aus. Nicht verdecken.
+  sketch luft on yz { loecher = repeat(circle(d: loch), at: row(from: [35 mm, 18 mm], to: [length - 35 mm, 18 mm], count: 8)) + repeat(circle(d: loch), at: row(from: [35 mm, h - 18 mm], to: [length - 35 mm, h - 18 mm], count: 8)) }
+  lueftung = cut(luft)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,23 @@
+partdown 3
+part "PlayStation" {
+  color "#b9bab8"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 270 mm in 216..324 mm "Breite"
+  param d = 188 mm in 150..226 mm "Tiefe"
+  param h = 60 mm in 48..72 mm "Höhe"
+  mass 1.5 kg
+  sketch plan on xy { umriss = rect(w, d, corner: 5 mm) }
+  korpus = extrude(plan, h - 7 mm)
+  sketch deckel_plan on korpus.top { deckel = circle(d: 146 mm, center: [0, 10 mm]) }
+  deckel = extrude(deckel_plan, 7 mm)
+  sketch tasten_plan on korpus.top { tasten = circle(d: 28 mm, center: [-w * 0.38, -58 mm]) + circle(d: 28 mm, center: [w * 0.38, -58 mm]) }
+  tasten = extrude(tasten_plan, 5 mm)
+  sketch ports on korpus.front { buchsen = repeat(rect(50 mm, 26 mm, corner: 3 mm), at: [[-56 mm, 27 mm], [56 mm, 27 mm]]) }
+  buchsen = cut(ports, depth: 4 mm)
+  color deckel "#aeb0ae"
+  color tasten "#d3d4d2"
+  color buchsen "#6c6e6d"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

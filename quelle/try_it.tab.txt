@@ -1,0 +1,698 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Licht berechnet, angenommen 1600 lm",
+ "place": "living_room",
+ "scaleProp": false,
+ "design": {
+  "fixed": true,
+  "loose": [
+   "scheibe_3",
+   "atari_1",
+   "spiele_atari_1",
+   "joystick_1",
+   "joystick_2",
+   "ps1",
+   "pad_ps1_1",
+   "pad_ps1_2",
+   "spiele_ps1_l",
+   "spiele_ps1_r",
+   "snes",
+   "pad_snes_1",
+   "pad_snes_2",
+   "spiele_snes_l",
+   "spiele_snes_r",
+   "xbox",
+   "pad_xbox_1",
+   "pad_xbox_2",
+   "n64",
+   "spiele_n64_l",
+   "spiele_n64_r",
+   "xbox_360",
+   "pad_360_1",
+   "pad_360_2",
+   "atari_2",
+   "spiele_atari_2",
+   "joystick_3",
+   "joystick_4",
+   "wii_u",
+   "gamepad_wii_u",
+   "spiele_wii_u_u",
+   "spiele_wii_u_o",
+   "spiele_mega_drive",
+   "mega_drive",
+   "pad_mega_1",
+   "pad_mega_2",
+   "spiele_game_boy",
+   "game_boy",
+   "modul_1",
+   "modul_2",
+   "pad_cube_1",
+   "spiele_gamecube",
+   "gamecube",
+   "pad_cube_2",
+   "wii",
+   "fernbedienung_1",
+   "fernbedienung_2",
+   "nunchuk_1",
+   "nunchuk_2",
+   "spiele_wii",
+   "ps2",
+   "pad_ps2_1",
+   "pad_ps2_2",
+   "spiele_ps2",
+   "spiele_xbox",
+   "spiele_xbox_360"
+  ],
+  "hollow": [
+   "boden_rechts",
+   "boden_links",
+   "schiene_rechts",
+   "halter_3l",
+   "halter_3r",
+   "decke",
+   "schiene_links",
+   "scheibe_1",
+   "scheibe_2",
+   "scheibe_3",
+   "scheibe_4",
+   "zwischenboden_1",
+   "zwischenboden_2",
+   "zwischenboden_3",
+   "zwischenboden_4"
+  ],
+  "finish": {
+   "scheibe_1": "glass",
+   "scheibe_2": "glass",
+   "scheibe_3": "glass",
+   "scheibe_4": "glass",
+   "zwischenboden_1": "glass",
+   "zwischenboden_2": "glass",
+   "zwischenboden_3": "glass",
+   "zwischenboden_4": "glass"
+  }
+ },
+ "lights": {
+  "vorne": {
+   "on": [
+    "licht_vorn_links",
+    "licht_vorn_rechts"
+   ],
+   "lm": 1600,
+   "kelvin": 3000,
+   "toward": [
+    0,
+    1,
+    1
+   ],
+   "beam": "120 deg"
+  },
+  "abend": {
+   "on": "lampe",
+   "lm": 500,
+   "kelvin": 4500
+  }
+ },
+ "electronics": {
+  "loop": {
+   "rayTraced": "on > 0"
+  }
+ },
+ "props": {
+  "schraege": {
+   "material": "Spruce",
+   "fixed": true,
+   "at": [
+    0,
+    "250 mm - (main.dach - main.ceiling_low) / ((main.ceiling_high - main.ceiling_low) / main.depth) - 800 mm * cos(atan(((main.ceiling_high - main.ceiling_low) / main.depth)))",
+    "main.dach + 800 mm * sin(atan(((main.ceiling_high - main.ceiling_low) / main.depth)))"
+   ],
+   "turn": [
+    "0 deg - atan(((main.ceiling_high - main.ceiling_low) / main.depth))",
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "decke.xmax - (decke.xmin)",
+      "1600 mm",
+      "15.6 mm"
+     ],
+     "at": [
+      "(decke.xmin + decke.xmax) / 2",
+      0,
+      "7.8 mm"
+     ],
+     "color": "#c07a45",
+     "material": "Spruce"
+    },
+    {
+     "box": [
+      "sparren_1.xmax - (sparren_1.xmin)",
+      "1600 mm",
+      "181 mm"
+     ],
+     "at": [
+      "(sparren_1.xmin + sparren_1.xmax) / 2",
+      0,
+      "-90.5 mm"
+     ],
+     "color": "#a9683a",
+     "material": "Spruce"
+    },
+    {
+     "box": [
+      "sparren_2.xmax - (sparren_2.xmin)",
+      "1600 mm",
+      "181 mm"
+     ],
+     "at": [
+      "(sparren_2.xmin + sparren_2.xmax) / 2",
+      0,
+      "-90.5 mm"
+     ],
+     "color": "#a9683a",
+     "material": "Spruce"
+    },
+    {
+     "box": [
+      "sparren_3.xmax - (sparren_3.xmin)",
+      "1600 mm",
+      "181 mm"
+     ],
+     "at": [
+      "(sparren_3.xmin + sparren_3.xmax) / 2",
+      0,
+      "-90.5 mm"
+     ],
+     "color": "#a9683a",
+     "material": "Spruce"
+    },
+    {
+     "box": [
+      "sparren_4.xmax - (sparren_4.xmin)",
+      "1600 mm",
+      "181 mm"
+     ],
+     "at": [
+      "(sparren_4.xmin + sparren_4.xmax) / 2",
+      0,
+      "-90.5 mm"
+     ],
+     "color": "#a9683a",
+     "material": "Spruce"
+    },
+    {
+     "box": [
+      "sparren_5.xmax - (sparren_5.xmin)",
+      "1600 mm",
+      "181 mm"
+     ],
+     "at": [
+      "(sparren_5.xmin + sparren_5.xmax) / 2",
+      0,
+      "-90.5 mm"
+     ],
+     "color": "#a9683a",
+     "material": "Spruce"
+    }
+   ]
+  },
+  "lampe": {
+   "fixed": true,
+   "at": [
+    "1100 mm",
+    "-2500 mm",
+    "1500 mm"
+   ],
+   "shapes": [
+    {
+     "ball": "160 mm",
+     "finish": "glow",
+     "color": "#fff4e2"
+    }
+   ]
+  },
+  "pad": {
+   "model": "controller",
+   "at": [
+    "1250 mm",
+    "-600 mm",
+    0
+   ]
+  },
+  "pflanze": {
+   "model": "plant",
+   "size": 0.8,
+   "at": [
+    "1080 mm",
+    "-400 mm",
+    0
+   ]
+  },
+  "seiten": {
+   "material": "Plaster",
+   "fixed": true,
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "shapes": [
+    {
+     "box": [
+      "20 mm",
+      "2400 mm",
+      "2300 mm"
+     ],
+     "at": [
+      "(wand_links.xmin + wand_links.xmax) / 2",
+      "-1650 mm",
+      "1150 mm"
+     ],
+     "color": "#eceae4"
+    },
+    {
+     "box": [
+      "20 mm",
+      "2400 mm",
+      "2300 mm"
+     ],
+     "at": [
+      "(wand_rechts.xmin + wand_rechts.xmax) / 2",
+      "-1650 mm",
+      "1150 mm"
+     ],
+     "color": "#eceae4"
+    }
+   ]
+  }
+ },
+ "grips": {
+  "scheibe_3": [
+   {
+    "kind": "edge",
+    "at": [
+     "12 mm",
+     0,
+     "200 mm"
+    ],
+    "from": [
+     -1,
+     0,
+     0
+    ],
+    "thumb": [
+     0,
+     -1,
+     0
+    ]
+   },
+   {
+    "kind": "edge",
+    "at": [
+     "scheibe_3.xsize - 12 mm",
+     0,
+     "200 mm"
+    ],
+    "from": [
+     1,
+     0,
+     0
+    ],
+    "thumb": [
+     0,
+     -1,
+     0
+    ]
+   }
+  ],
+  "n64": [
+   {
+    "kind": "edge",
+    "at": [
+     "120 mm",
+     0,
+     "30 mm"
+    ],
+    "from": [
+     1,
+     0,
+     0
+    ],
+    "thumb": [
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "kind": "edge",
+    "at": [
+     "-120 mm",
+     0,
+     "30 mm"
+    ],
+    "from": [
+     -1,
+     0,
+     0
+    ],
+    "thumb": [
+     0,
+     0,
+     1
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "-14 deg",
+   "6 deg"
+  ],
+  "at": [
+   "120 mm",
+   "-200 mm",
+   "330 mm"
+  ],
+  "span": "2200 mm"
+ },
+ "scenes": [
+  {
+   "title": "Licht einstellen",
+   "duration": "12 s",
+   "expect": [
+    "n64 on boden_rechts",
+    "ps2 on zwischenboden_3"
+   ],
+   "inputs": [
+    "490 mm <= main.depth <= 510 mm",
+    "490 mm <= main.board <= 510 mm"
+   ],
+   "camera": {
+    "from": [
+     "-8 deg",
+     "9 deg"
+    ],
+    "at": [
+     "300 mm",
+     "-150 mm",
+     "260 mm"
+    ],
+    "span": "1500 mm"
+   },
+   "readouts": [
+    {
+     "name": "Konsole unten",
+     "lux": [
+      "n64",
+      0,
+      "-97 mm",
+      "30 mm"
+     ],
+     "toward": [
+      0,
+      -1,
+      0
+     ]
+    },
+    {
+     "name": "Spiele oben",
+     "lux": [
+      "spiele_wii",
+      0,
+      "-69 mm",
+      "95 mm"
+     ],
+     "toward": [
+      0,
+      -1,
+      0
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.1 s",
+     "set": "on",
+     "to": 1,
+     "button": "Volles Licht"
+    },
+    {
+     "t": "0.6 s",
+     "for": "0.1 s",
+     "light": "vorne",
+     "lm": 1600
+    },
+    {
+     "t": "4.5 s",
+     "for": "0.1 s",
+     "set": "on",
+     "to": 1,
+     "button": "Gedimmt"
+    },
+    {
+     "t": "4.6 s",
+     "for": "0.1 s",
+     "light": "vorne",
+     "lm": 480
+    },
+    {
+     "t": "9 s",
+     "for": "0.1 s",
+     "set": "on",
+     "to": 0,
+     "button": "Licht aus"
+    }
+   ]
+  },
+  {
+   "title": "Konsole holen",
+   "duration": "22 s",
+   "expect": [
+    "n64 on boden_rechts",
+    "ps2 on zwischenboden_3"
+   ],
+   "inputs": [
+    "490 mm <= main.depth <= 510 mm",
+    "490 mm <= main.board <= 510 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.1 s",
+     "set": "on",
+     "to": 1,
+     "button": "Licht an"
+    },
+    {
+     "t": "2 s",
+     "for": "0.5 s",
+     "carry": "scheibe_3",
+     "to": [
+      "scheibe_3.xmin",
+      "-265 mm",
+      "27.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s",
+     "button": "Konsole herausnehmen"
+    },
+    {
+     "t": "2.5 s",
+     "for": "0.5 s",
+     "carry": "scheibe_3",
+     "to": [
+      "scheibe_3.xmin",
+      "-300 mm",
+      "27.5 mm"
+     ],
+     "turn": [
+      "-3.6 deg",
+      0,
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "3 s",
+     "for": "0.4 s",
+     "carry": "scheibe_3",
+     "to": [
+      "scheibe_3.xmin",
+      "-300 mm",
+      "2 mm"
+     ],
+     "turn": [
+      "-3.6 deg",
+      0,
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "3.4 s",
+     "for": "1.1 s",
+     "carry": "scheibe_3",
+     "to": [
+      "scheibe_3.xmin",
+      "-800 mm",
+      "2 mm"
+     ],
+     "turn": [
+      "-3.6 deg",
+      0,
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "4.5 s",
+     "for": "1.5 s",
+     "carry": "scheibe_3",
+     "to": [
+      "-850 mm",
+      "-1050 mm",
+      "4 mm"
+     ],
+     "turn": [
+      "-90 deg",
+      0,
+      0
+     ],
+     "lift": 0
+    },
+    {
+     "t": "6.4 s",
+     "for": "2 s",
+     "carry": "n64",
+     "to": [
+      "470 mm",
+      "-620 mm",
+      "2 mm"
+     ],
+     "lift": "40 mm"
+    },
+    {
+     "t": "11 s",
+     "for": "2 s",
+     "carry": "n64",
+     "to": [
+      "(n64.xmin + n64.xmax) / 2",
+      "-120 mm",
+      "17.5 mm"
+     ],
+     "lift": "40 mm",
+     "button": "Zurückstellen"
+    },
+    {
+     "t": "13.8 s",
+     "for": "1.5 s",
+     "carry": "scheibe_3",
+     "to": [
+      "scheibe_3.xmin",
+      "-800 mm",
+      "2 mm"
+     ],
+     "turn": [
+      "-3.6 deg",
+      0,
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "15.3 s",
+     "for": "1.1 s",
+     "carry": "scheibe_3",
+     "to": [
+      "scheibe_3.xmin",
+      "-300 mm",
+      "2 mm"
+     ],
+     "turn": [
+      "-3.6 deg",
+      0,
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "16.4 s",
+     "for": "0.4 s",
+     "carry": "scheibe_3",
+     "to": [
+      "scheibe_3.xmin",
+      "-300 mm",
+      "27.5 mm"
+     ],
+     "turn": [
+      "-3.6 deg",
+      0,
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "16.8 s",
+     "for": "0.5 s",
+     "carry": "scheibe_3",
+     "to": [
+      "scheibe_3.xmin",
+      "-265 mm",
+      "27.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "17.3 s",
+     "for": "0.5 s",
+     "carry": "scheibe_3",
+     "to": [
+      "scheibe_3.xmin",
+      "-265 mm",
+      "17.5 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": 0,
+     "hold": "999 s",
+     "hand": false
+    },
+    {
+     "t": "19 s",
+     "for": "0.1 s",
+     "set": "on",
+     "to": 0,
+     "button": "Licht aus"
+    }
+   ]
+  }
+ ]
+}

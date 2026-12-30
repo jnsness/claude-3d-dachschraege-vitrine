@@ -1,0 +1,1063 @@
+{
+ "masse": {
+  "b1": 750,
+  "b2": 775,
+  "b3": 770,
+  "b4": 760,
+  "rw": 116,
+  "rwo": 90,
+  "leiste_h": 65,
+  "leiste_t": 20,
+  "panel_t": 20,
+  "fuge": 3,
+  "depth": 500,
+  "ceiling_low": 235,
+  "ceiling_high": 580,
+  "rafter_low": 15,
+  "rafter_high": 360,
+  "board": 500,
+  "back_gap": 23,
+  "stab": 1760,
+  "luft": 4,
+  "fuge_acryl": 2,
+  "dach": 1200,
+  "ebene": 160,
+  "boden_t": 10,
+  "boden_tief": 290,
+  "boden_ab": 110,
+  "einzug": 180,
+  "rand": 40,
+  "haube_b": 127,
+  "haube_l": 260,
+  "haube_h": 110
+ },
+ "scheiben": [
+  {
+   "n": 1,
+   "unten": 893,
+   "oben": 742,
+   "links": 90,
+   "rechts": 61,
+   "hoehe": 555,
+   "absatz": 338,
+   "ecke": [
+    20,
+    70
+   ],
+   "pfad": "M20 555L893 555L893 217L837 217A5 5 0 0 1 832 212L832 0L90 0L90 212A5 5 0 0 1 85 217L0 217L0 485L15 485A5 5 0 0 1 20 490Z"
+  },
+  {
+   "n": 2,
+   "unten": 889,
+   "oben": 767,
+   "links": 61,
+   "rechts": 61,
+   "hoehe": 555,
+   "absatz": 338,
+   "ecke": null,
+   "pfad": "M0 555L889 555L889 217L833 217A5 5 0 0 1 828 212L828 0L61 0L61 212A5 5 0 0 1 56 217L0 217Z"
+  },
+  {
+   "n": 3,
+   "unten": 884,
+   "oben": 762,
+   "links": 61,
+   "rechts": 61,
+   "hoehe": 555,
+   "absatz": 338,
+   "ecke": null,
+   "pfad": "M0 555L884 555L884 217L828 217A5 5 0 0 1 823 212L823 0L61 0L61 212A5 5 0 0 1 56 217L0 217Z"
+  },
+  {
+   "n": 4,
+   "unten": 883,
+   "oben": 752,
+   "links": 61,
+   "rechts": 70,
+   "hoehe": 555,
+   "absatz": 338,
+   "ecke": null,
+   "pfad": "M0 555L883 555L883 217L818 217A5 5 0 0 1 813 212L813 0L61 0L61 212A5 5 0 0 1 56 217L0 217Z"
+  }
+ ],
+ "box": {
+  "wand_links": [
+   20,
+   1501.4,
+   1200
+  ],
+  "wand_rechts": [
+   20,
+   1501.4,
+   1200
+  ],
+  "kniestock": [
+   3583,
+   20,
+   235
+  ],
+  "decke": [
+   3583,
+   1398.6,
+   977.9
+  ],
+  "sparren_1": [
+   90,
+   1501.4,
+   1185
+  ],
+  "sparren_2": [
+   116,
+   1501.4,
+   1185
+  ],
+  "sparren_3": [
+   116,
+   1501.4,
+   1185
+  ],
+  "sparren_4": [
+   116,
+   1501.4,
+   1185
+  ],
+  "sparren_5": [
+   90,
+   1501.4,
+   1185
+  ],
+  "sockel_1": [
+   750,
+   20,
+   65
+  ],
+  "sockel_2": [
+   775,
+   20,
+   65
+  ],
+  "sockel_3": [
+   770,
+   20,
+   65
+  ],
+  "sockel_4": [
+   760,
+   20,
+   65
+  ],
+  "fussleiste_links": [
+   20,
+   700,
+   65
+  ],
+  "fussleiste_rechts": [
+   20,
+   700,
+   65
+  ],
+  "akustikpanel": [
+   20,
+   624.6,
+   431.9
+  ],
+  "boden_links": [
+   1768,
+   500,
+   16
+  ],
+  "boden_rechts": [
+   1768,
+   500,
+   16
+  ],
+  "schiene_links": [
+   1760,
+   10,
+   10
+  ],
+  "schiene_rechts": [
+   1760,
+   10,
+   10
+  ],
+  "licht_vorn_links": [
+   1760,
+   16,
+   16
+  ],
+  "licht_vorn_rechts": [
+   1760,
+   16,
+   16
+  ],
+  "led_controller": [
+   23.5,
+   89,
+   48
+  ],
+  "netzteil": [
+   60,
+   135,
+   40
+  ],
+  "haube_seite": [
+   16,
+   260,
+   110
+  ],
+  "haube_front": [
+   111,
+   16,
+   110
+  ],
+  "haube_deckel": [
+   127,
+   260,
+   16
+  ],
+  "halter_1l": [
+   10,
+   10,
+   25
+  ],
+  "halter_1r": [
+   10,
+   10,
+   25
+  ],
+  "halter_2l": [
+   10,
+   10,
+   25
+  ],
+  "halter_2r": [
+   10,
+   10,
+   25
+  ],
+  "halter_3l": [
+   10,
+   10,
+   25
+  ],
+  "halter_3r": [
+   10,
+   10,
+   25
+  ],
+  "halter_4l": [
+   10,
+   10,
+   25
+  ],
+  "halter_4r": [
+   10,
+   10,
+   25
+  ],
+  "scheibe_1": [
+   893,
+   5,
+   555
+  ],
+  "scheibe_2": [
+   889,
+   5,
+   555
+  ],
+  "scheibe_3": [
+   884,
+   5,
+   555
+  ],
+  "scheibe_4": [
+   883,
+   5,
+   555
+  ],
+  "zwischenboden_1": [
+   742,
+   290,
+   10
+  ],
+  "duebel_1lh": [
+   8,
+   8,
+   30
+  ],
+  "duebel_1lv": [
+   8,
+   8,
+   30
+  ],
+  "stuetze_1l": [
+   16,
+   248,
+   160
+  ],
+  "duebel_1rh": [
+   8,
+   8,
+   30
+  ],
+  "duebel_1rv": [
+   8,
+   8,
+   30
+  ],
+  "stuetze_1r": [
+   16,
+   248,
+   160
+  ],
+  "zwischenboden_2": [
+   767,
+   290,
+   10
+  ],
+  "duebel_2lh": [
+   8,
+   8,
+   30
+  ],
+  "duebel_2lv": [
+   8,
+   8,
+   30
+  ],
+  "stuetze_2l": [
+   16,
+   248,
+   160
+  ],
+  "duebel_2rh": [
+   8,
+   8,
+   30
+  ],
+  "duebel_2rv": [
+   8,
+   8,
+   30
+  ],
+  "stuetze_2r": [
+   16,
+   248,
+   160
+  ],
+  "zwischenboden_3": [
+   762,
+   290,
+   10
+  ],
+  "duebel_3lh": [
+   8,
+   8,
+   30
+  ],
+  "duebel_3lv": [
+   8,
+   8,
+   30
+  ],
+  "stuetze_3l": [
+   16,
+   248,
+   160
+  ],
+  "duebel_3rh": [
+   8,
+   8,
+   30
+  ],
+  "duebel_3rv": [
+   8,
+   8,
+   30
+  ],
+  "stuetze_3r": [
+   16,
+   248,
+   160
+  ],
+  "zwischenboden_4": [
+   752,
+   290,
+   10
+  ],
+  "duebel_4lh": [
+   8,
+   8,
+   30
+  ],
+  "duebel_4lv": [
+   8,
+   8,
+   30
+  ],
+  "stuetze_4l": [
+   16,
+   248,
+   160
+  ],
+  "duebel_4rh": [
+   8,
+   8,
+   30
+  ],
+  "duebel_4rv": [
+   8,
+   8,
+   30
+  ],
+  "stuetze_4r": [
+   16,
+   248,
+   160
+  ],
+  "atari_1": [
+   346,
+   232,
+   89
+  ],
+  "spiele_atari_1": [
+   360,
+   190,
+   140
+  ],
+  "joystick_1": [
+   102,
+   102,
+   127
+  ],
+  "joystick_2": [
+   102,
+   102,
+   127
+  ],
+  "ps1": [
+   270,
+   188,
+   60
+  ],
+  "pad_ps1_1": [
+   157,
+   92.5,
+   55
+  ],
+  "pad_ps1_2": [
+   157,
+   92.5,
+   55
+  ],
+  "spiele_ps1_l": [
+   136,
+   142,
+   130
+  ],
+  "spiele_ps1_r": [
+   119,
+   142,
+   130
+  ],
+  "snes": [
+   200,
+   242,
+   72
+  ],
+  "pad_snes_1": [
+   144,
+   60.9,
+   15
+  ],
+  "pad_snes_2": [
+   144,
+   60.9,
+   15
+  ],
+  "spiele_snes_l": [
+   352,
+   179,
+   126
+  ],
+  "spiele_snes_r": [
+   128,
+   179,
+   126
+  ],
+  "xbox": [
+   320,
+   265,
+   100
+  ],
+  "pad_xbox_1": [
+   138,
+   178,
+   69
+  ],
+  "pad_xbox_2": [
+   138,
+   178,
+   69
+  ],
+  "n64": [
+   260,
+   190,
+   73
+  ],
+  "pad_n64_1": [
+   160,
+   67,
+   151.9
+  ],
+  "pad_n64_2": [
+   160,
+   67,
+   151.9
+  ],
+  "spiele_n64_l": [
+   352,
+   179,
+   126
+  ],
+  "spiele_n64_r": [
+   128,
+   179,
+   126
+  ],
+  "xbox_360": [
+   309,
+   258,
+   83
+  ],
+  "pad_360_1": [
+   154,
+   103,
+   61
+  ],
+  "pad_360_2": [
+   154,
+   103,
+   61
+  ],
+  "atari_2": [
+   346,
+   232,
+   89
+  ],
+  "spiele_atari_2": [
+   360,
+   190,
+   140
+  ],
+  "joystick_3": [
+   102,
+   102,
+   127
+  ],
+  "joystick_4": [
+   102,
+   102,
+   127
+  ],
+  "wii_u": [
+   172,
+   269,
+   46
+  ],
+  "gamepad_wii_u": [
+   135,
+   259,
+   40
+  ],
+  "pad_wii_u": [
+   38,
+   160,
+   109
+  ],
+  "spiele_wii_u_u": [
+   165,
+   190,
+   135
+  ],
+  "spiele_wii_u_o": [
+   60,
+   135,
+   190
+  ],
+  "spiele_mega_drive": [
+   390,
+   127,
+   178
+  ],
+  "mega_drive": [
+   280,
+   210,
+   70
+  ],
+  "pad_mega_1": [
+   165,
+   97.9,
+   39
+  ],
+  "pad_mega_2": [
+   165,
+   97.9,
+   39
+  ],
+  "spiele_game_boy": [
+   345,
+   127,
+   127
+  ],
+  "game_boy": [
+   90,
+   30,
+   148
+  ],
+  "modul_1": [
+   57,
+   65,
+   8
+  ],
+  "modul_2": [
+   57,
+   65,
+   8
+  ],
+  "pad_cube_1": [
+   140,
+   100,
+   65
+  ],
+  "spiele_gamecube": [
+   225,
+   135,
+   190
+  ],
+  "gamecube": [
+   150,
+   161,
+   110
+  ],
+  "pad_cube_2": [
+   140,
+   100,
+   65
+  ],
+  "wii": [
+   157,
+   215,
+   44
+  ],
+  "fernbedienung_1": [
+   148,
+   36,
+   31
+  ],
+  "fernbedienung_2": [
+   148,
+   36,
+   31
+  ],
+  "nunchuk_1": [
+   38,
+   113,
+   37
+  ],
+  "nunchuk_2": [
+   38,
+   113,
+   37
+  ],
+  "spiele_wii": [
+   225,
+   135,
+   190
+  ],
+  "ps2": [
+   301,
+   182,
+   78
+  ],
+  "pad_ps2_1": [
+   157,
+   92.5,
+   55
+  ],
+  "pad_ps2_2": [
+   157,
+   92.5,
+   55
+  ],
+  "spiele_ps2": [
+   225,
+   135,
+   190
+  ],
+  "spiele_xbox": [
+   225,
+   135,
+   190
+  ],
+  "spiele_xbox_360": [
+   225,
+   135,
+   190
+  ]
+ },
+ "vorher": [
+  {
+   "titel": "Nische in jedem Fach nachmessen",
+   "text": "Miss jede Breite zwischen den Sparren und die Breite zwischen den Fußleisten und darüber von Wand zu Wand, alles vorn und hinten.\nIm Modell sind es 3543 mm zwischen den Fußleisten, gemessen wurden 3550 mm.\nMiss auch, wie weit das Akustikpanel rechts von der Wand absteht. Im Modell sind es 20 mm.\nMiss die Höhe unter jedem Sparren, direkt an der Wand und 52 cm davor.\nWeicht etwas ab, trag deine Maße im Entwurf ein, bevor du sägst.\nPrüfe die Leisten an den Seiten (65 mm hoch, 20 mm tief) und ob die an der niedrigen Wand genauso tief ist."
+  }
+ ],
+ "kaufen": [
+  {
+   "name": "Möbelbauplatte weiß, 16 mm, 2000 × 500 mm",
+   "text": "Beschichtete Spanplatte mit Kante an den Längsseiten.\nStatt der dritten Platte reicht ein gleich dickes, weißes Reststück ab 70 × 50 cm für die acht Stützen, wenn du alle drei Haubenteile aus den Abschnitten der Bodenplatten sägst.",
+   "anzahl": 3
+  },
+  {
+   "name": "Alu-U-Profil 10 × 10 × 10 × 1 mm, 2 m",
+   "text": "Innen müssen 8 mm frei sein.",
+   "anzahl": 2
+  },
+  {
+   "name": "Frontscheiben, Acrylglas XT klar, 5 mm",
+   "anzahl": 4,
+   "text": "Formzuschnitt nach Zeichnung, Kanten poliert. Maße und DXF-Dateien unter „Bestellmaße“. Erst nach dem Test mit Pappschablonen bestellen."
+  },
+  {
+   "name": "Zwischenböden, Acrylglas XT klar, 10 mm",
+   "anzahl": 4,
+   "text": "742, 767, 762, 752 mm breit, je 290 mm tief, Kanten poliert."
+  },
+  {
+   "name": "LED-Band 24 V, warmweiß bis kaltweiß (CCT, 2700 bis 6500 K), COB, 3-adrig",
+   "text": "Etwa 3,5 m, eine 5-m-Rolle reicht. Höchstens 10 mm breit und 10 W/m."
+  },
+  {
+   "name": "Alu-Eckprofil für LED, 45°, 16 × 16 mm, mit Abdeckung, 2 m",
+   "anzahl": 2
+  },
+  {
+   "name": "Zigbee-Controller Gledopto GL-C-008P",
+   "anzahl": 1
+  },
+  {
+   "name": "LED-Netzteil 24 V, 60 W, geschlossen, für Möbeleinbau zugelassen",
+   "anzahl": 1,
+   "text": "Mit steckbarem Netzkabel, höchstens 135 × 60 × 40 mm."
+  },
+  {
+   "name": "Holzdübel 8 × 30 mm",
+   "anzahl": 16
+  },
+  {
+   "name": "Senkkopfschrauben 3 × 16 mm",
+   "text": "Für die acht Halter.",
+   "anzahl": 10
+  },
+  {
+   "name": "Montagekleber für glatte Flächen, Kartusche",
+   "anzahl": 1
+  },
+  {
+   "name": "Doppelseitiges Montageband, klar",
+   "text": "Für Lichtprofile, Zwischenböden, Netzteil und Controller, nach Wunsch zusätzlich unter den Stützen.",
+   "anzahl": 1
+  },
+  {
+   "name": "LED-Kabel 3 × 0,75 mm², weiß, 1 m",
+   "text": "Vom Controller zum Licht und für die Verbindung in der Mitte. Dazu passende Klemmen.",
+   "anzahl": 1
+  },
+  {
+   "name": "Dübelspitzen 8 mm (Zentrierspitzen)",
+   "text": "Übertragen die Löcher der Stütze genau auf die Bodenplatte.",
+   "anzahl": 1
+  },
+  {
+   "name": "Holzleim, kleine Flasche",
+   "anzahl": 1
+  },
+  {
+   "name": "Spanplattenschrauben 3,5 × 40 mm, Senkkopf",
+   "text": "Fünf Stück für die Technikhaube, dazu weiße Abdeckkappen.",
+   "anzahl": 8
+  },
+  {
+   "name": "Kantenumleimer weiß, 20 mm breit, zum Aufbügeln",
+   "text": "Nach Wunsch, für die rechte Schnittkante am Haubendeckel.",
+   "anzahl": 1
+  }
+ ],
+ "werkzeug": [
+  "Tauchsäge mit Führungsschiene oder Tischsäge",
+  "Metallsäge und Feile",
+  "Akkuschrauber",
+  "Stichsäge",
+  "Bohrer 2, 2,5, 3,5 und 4 mm, Holzbohrer 8 und 12 mm mit Tiefenstopp, Senker",
+  "Maßband, Winkel und Bleistift",
+  "Cutter und Pappe für die Schablone",
+  "Schutzbrille und Gehörschutz"
+ ],
+ "zuschnitt": [
+  {
+   "titel": "Teile auf den Platten anzeichnen",
+   "text": "Zwei Platten: je eine Bodenplatte. Aus dem einen Abschnitt kommt der Haubendeckel, aus dem anderen die Haubenseite. Dritte Platte: acht Stützen und die Haubenfront.\nDie sauberere Werkskante zeigt nach vorn."
+  },
+  {
+   "titel": "Platten zuschneiden",
+   "text": "Feinzahniges Sägeblatt nehmen.\nTauchsäge: gute Seite nach unten, mit Führungsschiene. Tischsäge: gute Seite nach oben.\nPlatte und Abschnitt abstützen. Schutzbrille, Gehörschutz und Absaugung.\nKleine Stücke nur mit Anschlag und Schiebestock sägen."
+  },
+  {
+   "titel": "Schienen und Halter anzeichnen",
+   "text": "Zwei lange Schienen und acht kurze Halter."
+  },
+  {
+   "titel": "Alu-Profil ablängen",
+   "text": "Mit der Metallsäge, das Profil dicht neben dem Schnitt einspannen.\nKanten danach entgraten, sie sind scharf. Schutzbrille tragen."
+  },
+  {
+   "titel": "Loch in jeden Halter bohren",
+   "text": "Mittig durch den Rücken, 3,5 mm. Ankörnen, damit der Bohrer nicht wegläuft.\nMit der Zange oder im Schraubstock halten, nie in der Hand."
+  },
+  {
+   "titel": "Dübellöcher unten in die Stützen",
+   "text": "Zwei Löcher je Stütze in die untere Schnittkante, je 40 mm von vorn und hinten, genau mittig in der Plattenstärke.\n8 mm, 22 mm tief, Tiefenstopp setzen. Mit 3 mm vorbohren und zwischen Zulagen einspannen, sonst platzt die Spanplatte."
+  },
+  {
+   "titel": "Dübellöcher in die Bodenplatten",
+   "text": "Mitte der Stützen ab linkem Plattenende.\nLinke Platte: 251 mm, 633 mm, 1117 mm, 1524 mm.\nRechte Platte: 239 mm, 641 mm, 1125 mm, 1517 mm.\nAlle Stützen stehen 144 mm hinter der vorderen Plattenkante.\nDübelspitzen in die Stütze stecken, ausrichten und andrücken: Das zeigt beide Bohrpunkte.\nNur 10 mm tief bohren, darunter bleiben 6 mm stehen. Tiefenstopp vorher am Reststück prüfen."
+  },
+  {
+   "titel": "Lüftungslöcher in die Haubenseite",
+   "text": "Zwei Reihen mit je acht Löchern, 12 mm, Mitte 18 mm von Ober- und Unterkante.\nReststück unterlegen und fest anspannen, dann platzt die Rückseite nicht aus."
+  },
+  {
+   "titel": "Kabelecke in die Haubenfront sägen",
+   "text": "Unten links 24 mm breit und 66 mm hoch mit der Stichsäge ausschneiden. Dort sitzt die Fußleiste, darüber laufen die Kabel. Kante mit Schleifpapier brechen, damit kein Kabel scheuert."
+  },
+  {
+   "titel": "Schraubenlöcher in den Deckel",
+   "text": "Fünf Löcher 4 mm, 8 mm vom Rand, oben ansenken."
+  }
+ ],
+ "schritte": [
+  {
+   "titel": "Nische frei räumen",
+   "text": "Balken, Wand und Fußleisten bleiben, wie sie sind. Es wird nichts verkleidet.",
+   "teile": [
+    "wand_links",
+    "wand_rechts",
+    "sockel_1",
+    "sockel_2",
+    "sockel_3",
+    "sockel_4",
+    "decke",
+    "sparren_1",
+    "sparren_2",
+    "sparren_3",
+    "sparren_4",
+    "sparren_5",
+    "fussleiste_links",
+    "fussleiste_rechts",
+    "akustikpanel"
+   ]
+  },
+  {
+   "titel": "Bodenplatten einlegen",
+   "text": "Beide Platten gerade unter die Sparren schieben. Hinten bleiben 23 mm Luft zur Wand, außen je 3 mm bis zur Fußleiste.\nIst die Nische 7 mm breiter als im Modell, sind es außen je etwa 6 mm. Das ist in Ordnung, die Platten mittig ausrichten.\nSie liegen lose, die Fuge verschwindet unter dem mittleren Sparren.",
+   "teile": [
+    "boden_links",
+    "boden_rechts"
+   ]
+  },
+  {
+   "titel": "Schienen vorn aufkleben",
+   "text": "Bündig mit der Vorderkante, dünn mit Montagekleber. In der Mitte stoßen sie zusammen, außen bleiben etwa 8 mm frei.\nKleber nach Packung trocknen lassen, keinen Kleber in die Rinne bringen.",
+   "teile": [
+    "schiene_links",
+    "schiene_rechts"
+   ]
+  },
+  {
+   "titel": "Licht aufkleben und anklemmen",
+   "text": "Eckprofile auf 1760 mm kürzen, das Band nur an einer Schnittmarke.\nDirekt hinter die Schiene setzen, mit 1 mm Luft. Die Leuchtfläche zeigt schräg nach hinten oben, nicht zur Scheibe.\nMit Montageband befestigen, dann bleibt es austauschbar. In der Mitte das Band von links nach rechts verbinden.\nAlle drei Adern (Plus, warmweiß, kaltweiß) durchverbinden.\nHöchstens 10 Watt pro Meter, zusammen etwa 35 Watt.",
+   "teile": [
+    "licht_vorn_links",
+    "licht_vorn_rechts"
+   ]
+  },
+  {
+   "titel": "Netzteil und Controller anschließen",
+   "text": "Zuerst beide 24-V-Kabel am Controller anklemmen, solange du gut herankommst. Dann den Controller hochkant knapp über der Fußleiste an die linke Wand kleben und das Netzteil daneben auf die Bodenplatte. Dazwischen und daneben Luft lassen.\nDas Netzkabel kommt vorn links über die Fußleiste herein und bleibt noch ausgesteckt. Nichts an 230 V selbst anschließen, nur ein fertiges Netzteil mit eigenem Kabel nehmen.\n24 V vom Netzteil an den Controller, das Band an V+, W und C. R, G und B bleiben frei.\nNetzteil, Controller und Band müssen alle 24 V können.",
+   "teile": [
+    "led_controller",
+    "netzteil"
+   ]
+  },
+  {
+   "titel": "Technikhaube zusammenschrauben",
+   "text": "Seite und Front auf eine ebene Fläche stellen, Deckel bündig auflegen.\nDurch den Deckel 2,5 mm vorbohren, 3,5 × 40 mm eindrehen: drei in die Seite, zwei in die Front. Köpfe mit weißen Kappen abdecken.",
+   "teile": [
+    "haube_seite",
+    "haube_front"
+   ]
+  },
+  {
+   "titel": "Haube über die Technik stellen",
+   "text": "Leicht angehoben von vorn über Licht und Technik schieben, dann hinten absenken. Der Ausschnitt unten links greift über die Fußleiste und die Kabel darauf.\nNur hinstellen, nicht festkleben: Zum Öffnen Stecker ziehen, Scheibe 1 herausnehmen, Haube nach vorn abziehen.\nLöcher und offene Rückseite frei lassen, nichts auf den Deckel stellen.",
+   "teile": [
+    "haube_deckel"
+   ]
+  },
+  {
+   "titel": "Licht zwei Stunden testen",
+   "text": "Koppeln, dann mit aufgesetzter Haube zwei Stunden bei voller Helligkeit leuchten lassen und dabeibleiben.\nDanach Stecker ziehen, Haube abnehmen und Netzteil und Controller fühlen. Handwarm ist in Ordnung.\nIst etwas zu heiß zum Anfassen, nicht weiter benutzen und mehr Luft schaffen.",
+   "teile": []
+  },
+  {
+   "titel": "Halter an die Sparren schrauben",
+   "text": "Unterkante 560 mm über dem Fußboden, genau senkrecht über der Schiene. Mit Lot oder Wasserwaage prüfen.\nMit 2 mm vorbohren, 3 × 16 mm eindrehen, der Kopf muss flach sitzen.\nSparren nie einkerben, ansägen oder groß durchbohren, sie tragen das Dach.",
+   "teile": [
+    "halter_1l",
+    "halter_1r",
+    "halter_2l",
+    "halter_2r",
+    "halter_3l",
+    "halter_3r",
+    "halter_4l",
+    "halter_4r"
+   ]
+  },
+  {
+   "titel": "Schablonen testen, Scheiben bestellen",
+   "text": "Schneide jede Scheibe zuerst aus Pappe und setz sie ein: anheben, schwenken, absenken.\nÜbertrag Abweichungen in den Entwurf und bestell erst dann. Die Maße stehen unter „Bestellmaße“.\nLuft lassen: 4 mm zu Sparren, linker Wand und Akustikpanel, 2 mm zwischen den Scheiben, 15 mm unter Sparren und Decke.\nBestell die vier Zwischenböden gleich mit: Breite wie die Scheibe oben, 290 mm tief, 10 mm dick.\nNur Scheibe 1 hat unten links einen Ausschnitt für die Fußleiste, 20 mm breit und 70 mm hoch. Darin läuft auch das Netzkabel, oben auf der Leiste.",
+   "teile": []
+  },
+  {
+   "titel": "Stützen einstecken",
+   "text": "Je zwei Dübel in die Stütze leimen und trocknen lassen. Dann von oben in die Bodenplatte stecken, Werkskante nach vorn.\nUnten keinen Leim, so lassen sie sich wieder abziehen. Zusätzliches Montageband ist möglich.",
+   "teile": [
+    "duebel_1lh",
+    "duebel_1lv",
+    "stuetze_1l",
+    "duebel_1rh",
+    "duebel_1rv",
+    "stuetze_1r",
+    "duebel_2lh",
+    "duebel_2lv",
+    "stuetze_2l",
+    "duebel_2rh",
+    "duebel_2rv",
+    "stuetze_2r",
+    "duebel_3lh",
+    "duebel_3lv",
+    "stuetze_3l",
+    "duebel_3rh",
+    "duebel_3rv",
+    "stuetze_3r",
+    "duebel_4lh",
+    "duebel_4lv",
+    "stuetze_4l",
+    "duebel_4rh",
+    "duebel_4rv",
+    "stuetze_4r"
+   ]
+  },
+  {
+   "titel": "Untere Geräte und Spiele einstellen",
+   "text": "Zuerst die Spiele nach hinten, dann Geräte und Controller davor.\nAtari- und Wii-U-Hüllen liegen auf der langen Kante, aufrecht sind sie zu hoch.\nVor den Lüftungslöchern der Technikhaube bleibt alles frei.\nDie Vitrine ist zum Ausstellen: keine Konsole hinter der Scheibe laufen lassen.",
+   "teile": [
+    "spiele_atari_1",
+    "spiele_ps1_l",
+    "spiele_ps1_r",
+    "spiele_snes_l",
+    "spiele_snes_r",
+    "joystick_2",
+    "pad_snes_2",
+    "atari_1",
+    "joystick_1",
+    "ps1",
+    "pad_ps1_1",
+    "pad_ps1_2",
+    "snes",
+    "pad_snes_1",
+    "xbox",
+    "spiele_n64_l",
+    "spiele_n64_r",
+    "spiele_atari_2",
+    "spiele_wii_u_u",
+    "pad_xbox_2",
+    "pad_n64_1",
+    "pad_n64_2",
+    "joystick_4",
+    "pad_xbox_1",
+    "n64",
+    "xbox_360",
+    "pad_360_1",
+    "pad_360_2",
+    "atari_2",
+    "joystick_3",
+    "wii_u",
+    "gamepad_wii_u",
+    "pad_wii_u"
+   ]
+  },
+  {
+   "titel": "Zwischenböden auflegen",
+   "text": "Waagerecht von vorn zwischen die Sparren schieben, je 4 mm Luft, und auf die Stützen senken.\nVorher klares Montageband oben auf die Stützen kleben, denn die Acrylplatte selbst hat keine Dübel.\nNicht an den Sparren festschrauben.",
+   "teile": [
+    "zwischenboden_1",
+    "zwischenboden_2",
+    "zwischenboden_3",
+    "zwischenboden_4"
+   ]
+  },
+  {
+   "titel": "Obere Geräte und Spiele aufstellen",
+   "text": "Höchstens 8 kg je Boden, hier sind es geschätzt 5 bis 7 kg. Vor dem Einräumen einmal nachwiegen.\nSchweres über oder zwischen die Stützen stellen. Nicht auf die überstehenden Enden stützen, sonst kann der Boden kippen.\nMega Drive und Game Boy: Spiele und Gerät stehen zusammen auf einem Boden.",
+   "teile": [
+    "spiele_mega_drive",
+    "mega_drive",
+    "pad_mega_1",
+    "pad_mega_2",
+    "spiele_game_boy",
+    "game_boy",
+    "modul_1",
+    "modul_2",
+    "pad_cube_1",
+    "spiele_gamecube",
+    "gamecube",
+    "pad_cube_2",
+    "wii",
+    "nunchuk_2",
+    "spiele_wii",
+    "ps2",
+    "fernbedienung_2",
+    "nunchuk_1",
+    "pad_ps2_1",
+    "pad_ps2_2",
+    "fernbedienung_1",
+    "spiele_wii_u_o",
+    "spiele_ps2",
+    "spiele_xbox",
+    "spiele_xbox_360"
+   ]
+  },
+  {
+   "titel": "Scheiben einsetzen",
+   "text": "Folie abziehen. Scheibe unten etwa 35 mm vorn halten und oben von unten in beide Halter schieben.\nUnten über die Schiene schwenken und absenken. Links greift der Ausschnitt über die Fußleiste, rechts endet Scheibe 4 vor dem Akustikpanel. Bei Scheibe 1 liegt das Netzkabel flach oben auf der Leiste.\nHerausnehmen geht genau umgekehrt.",
+   "teile": [
+    "scheibe_1",
+    "scheibe_2",
+    "scheibe_3",
+    "scheibe_4"
+   ]
+  }
+ ]
+}

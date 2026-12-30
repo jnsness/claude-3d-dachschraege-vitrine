@@ -1,0 +1,23 @@
+partdown 3
+part "Dachsparren (vorhanden)" {
+  material "Spruce" (density: 450 kg/m3)
+  color "#a9683a"
+  bought
+  designation ""
+  // why: Breite 11,6 cm hat der Nutzer gemessen, die Sparren sind parallel.
+  param w = 116 mm in 60..250 mm "Sparrenbreite"
+  param depth = 500 mm in 350..650 mm "Tiefe ab Wand"
+  param rafter_low = 15 mm in 0..100 mm "Unterkante an der Wand"
+  param rafter_high = 360 mm in 200..600 mm "Unterkante vorn"
+  param ceiling_low = 235 mm in 100..500 mm "Deckenhöhe an der Wand"
+  param ceiling_high = 580 mm in 400..900 mm "Deckenhöhe vorn"
+  // why: Der echte Sparren läuft bis zum First. Gezeigt wird er weit über die Front hinaus, rechtwinklig abgeschnitten wie ein echter Balken.
+  param top = 1200 mm in 700..2400 mm "Gezeigte Höhe der Schräge"
+  let sc = (ceiling_high - ceiling_low) / depth
+  let a = atan(sc)
+  let dick = (ceiling_low - rafter_low) * cos(a)
+  let ende = (top - ceiling_low) / sc
+  sketch side on yz { profil = polygon([[0, rafter_low], [0, ceiling_low], [-ende, top], [-ende - dick * sin(a), top - dick * cos(a)]]) }
+  sparren = extrude(side, w)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

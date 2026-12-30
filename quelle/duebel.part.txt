@@ -1,0 +1,15 @@
+partdown 3
+part "Holzdübel" {
+  material "Beech" (density: 700 kg/m3)
+  color "#d9b382"
+  bought
+  designation "Holzdübel {d:mm} x {length:mm} mm, geriffelt"
+  param d = 8 mm in 6..8 mm "Durchmesser"
+  param length = 30 mm in 25..40 mm "Länge"
+  // Steckt unten lose in der Bodenplatte und ist oben in die Stütze geleimt.
+  sketch plan on xy { outline = circle(d: d) }
+  stift = extrude(plan, length)
+  // Gefaste Enden finden leichter ins Loch.
+  fasen = chamfer(edges(stift.top + stift.bottom), 1 mm)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

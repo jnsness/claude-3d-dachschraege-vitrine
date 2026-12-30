@@ -1,0 +1,21 @@
+partdown 3
+part "Wii" {
+  color "#f2f3f3"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 157 mm in 126..188 mm "Breite"
+  param d = 215 mm in 172..258 mm "Tiefe"
+  param h = 44 mm in 35..53 mm "Höhe"
+  mass 1.2 kg
+  sketch plan on xy { umriss = rect(w, d, corner: 3 mm) }
+  korpus = extrude(plan, h)
+  weich = fillet(edges(korpus.top, korpus.sides), 2 mm)
+  sketch schlitz_plan on korpus.front { schlitz = rect(124 mm, 5 mm, center: [6 mm, h * 0.62], corner: 2 mm) }
+  schlitz = cut(schlitz_plan, depth: 4 mm)
+  sketch klappe_plan on korpus.front { klappe = rect(40 mm, 9 mm, center: [0, h * 0.25], corner: 2 mm) }
+  klappe = cut(klappe_plan, depth: 1 mm)
+  color schlitz "#5fc3e4"
+  color klappe "#c9cccd"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

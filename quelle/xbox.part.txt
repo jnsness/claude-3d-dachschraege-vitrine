@@ -1,0 +1,26 @@
+partdown 3
+part "Xbox" {
+  color "#2b2f2e"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 320 mm in 256..384 mm "Breite"
+  param d = 265 mm in 212..318 mm "Tiefe"
+  param h = 100 mm in 80..120 mm "Höhe"
+  mass 3.9 kg
+  sketch plan on xy { umriss = rect(w, d, corner: 14 mm) }
+  korpus = extrude(plan, h - 9 mm)
+  sketch lid on korpus.top { platte = rect(w - 24 mm, d - 24 mm, corner: 12 mm) }
+  deckel = extrude(lid, 8 mm)
+  weich = fillet(edges(deckel.end, deckel.sides), 4 mm)
+  sketch disc on deckel.top { kreis = circle(d: 78 mm) }
+  knopf = extrude(disc, 1 mm)
+  sketch rillen_plan on deckel.top { linien = rect(w * 0.26, 5 mm, center: [-w * 0.3, 0]) + rect(w * 0.26, 5 mm, center: [w * 0.3, 0]) }
+  rillen = cut(rillen_plan, depth: 4 mm)
+  sketch front_plan on korpus.front { lade = rect(150 mm, 14 mm, center: [-55 mm, 62 mm]) + repeat(circle(d: 24 mm), at: row(from: [-110 mm, 28 mm], to: [40 mm, 28 mm], count: 4)) + circle(d: 18 mm, center: [115 mm, 40 mm]) }
+  front = cut(front_plan, depth: 3 mm)
+  color deckel "#363b39"
+  color knopf "#79b356"
+  color front "#565c59"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

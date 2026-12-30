@@ -1,0 +1,151 @@
+{
+ "title": "Scheibe herausnehmen",
+ "about": "Anheben, unten nach vorn ziehen, absenken: passt es durch die Halter?",
+ "show": "model",
+ "format": "4.161",
+ "headline": "Engste Stelle: {tight as length:1} Luft",
+ "note": "Aus den Maßen gerechnet, nicht am echten Bau erprobt.",
+ "look": "right",
+ "section": {
+  "axis": "x",
+  "position": "300 mm"
+ },
+ "inputs": [
+  "490 mm <= main.depth <= 510 mm",
+  "570 mm <= main.ceiling_high <= 590 mm"
+ ],
+ "let": {
+  "h": "scheibe_3.h",
+  "nut": "halter_3l.outer - 2 * halter_3l.t",
+  "rail": "halter_3l.zmin",
+  "lippe": "boden_rechts.t + schiene_rechts.outer",
+  "z0": "boden_rechts.t + schiene_rechts.t",
+  "nuty": "250 mm - main.back_gap - main.board + schiene_rechts.outer / 2",
+  "deckez": "main.ceiling_low + (main.ceiling_high - main.ceiling_low) / main.depth * (main.back_gap + main.board - 10 mm)",
+  "tilt": "atan(zug / h)",
+  "p1": "max(0, min(1, weg))",
+  "p2": "max(0, min(1, weg - 1))",
+  "p3": "max(0, min(1, weg - 2))",
+  "p4": "max(0, min(1, weg - 3))",
+  "a": "tilt * p2",
+  "zhoch": "lippe + 1 mm + dicke / 2 * sin(a)",
+  "zfrei": "rail - 1 mm - h * cos(tilt) - dicke / 2 * sin(tilt)",
+  "zc": "if(weg <= 1, z0 + (lippe + 1 mm - z0) * p1, zhoch + (zfrei - zhoch) * p3)",
+  "steckt": "max(0 mm, zc + h * cos(a) + dicke / 2 * sin(a) - rail)",
+  "yc": "nuty - (rail + steckt / 2 - zc) * tan(a) - 450 mm * p4",
+  "am": "min(tilt, 8 deg)",
+  "e_m": "max(0 mm, min(halter_3l.length, lippe + 1 mm + h * cos(am) + dicke * sin(am) - rail))",
+  "spiel": "nut - dicke / cos(am) - e_m * tan(am)",
+  "reserve": "deckez - (lippe + 1 mm + h)",
+  "bodenluft": "rail - h * cos(tilt) - dicke * sin(tilt)",
+  "kante": "(rail - lippe) * tan(tilt) - schiene_rechts.outer / 2 - dicke / 2 / cos(tilt)",
+  "tight": "min(spiel, reserve, bodenluft, kante, leiste)",
+  "leiste": "bodenluft + scheibe_1.ecke_h - main.leiste_h"
+ },
+ "faint": [],
+ "moves": [
+  {
+   "parts": [
+    "scheibe_3"
+   ],
+   "turn": "a",
+   "axis": "-x",
+   "about": [
+    0,
+    "nuty",
+    "z0"
+   ],
+   "by": [
+    0,
+    "yc - nuty",
+    "zc - z0"
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "name": "Bewegung",
+   "slider": "weg",
+   "range": [
+    0,
+    4
+   ],
+   "start": 0,
+   "step": 0.01,
+   "play": true,
+   "parts": [
+    "scheibe_3"
+   ],
+   "color": "blue",
+   "note": "1 anheben, 2 unten vorziehen, 3 absenken, 4 nach vorn wegnehmen."
+  },
+  {
+   "name": "Unten vorziehen",
+   "slider": "zug",
+   "range": [
+    "15 mm",
+    "60 mm"
+   ],
+   "start": "35 mm",
+   "step": "5 mm",
+   "shownAs": "length",
+   "note": "So weit ziehst du die Unterkante nach vorn, bevor du die Scheibe absenkst."
+  },
+  {
+   "name": "Scheibendicke",
+   "slider": "dicke",
+   "range": [
+    "4.5 mm",
+    "6 mm"
+   ],
+   "start": "5 mm",
+   "step": "0.1 mm",
+   "shownAs": "length",
+   "note": "Echte Platten weichen etwas von 5 mm ab."
+  },
+  {
+   "name": "Spiel im Halter",
+   "value": "{spiel as length:1}",
+   "warn": "0.5 mm - spiel",
+   "parts": [
+    "halter_3l",
+    "halter_3r"
+   ],
+   "color": "orange",
+   "note": "Luft beim Schwenken, an der engsten Stelle."
+  },
+  {
+   "name": "Luft zur Decke",
+   "value": "{reserve as length:0}",
+   "warn": "2 mm - reserve",
+   "note": "Bei angehobener Scheibe."
+  },
+  {
+   "name": "Luft zum Fußboden",
+   "value": "{bodenluft as length:1}",
+   "warn": "2 mm - bodenluft",
+   "note": "Beim Herausgleiten aus den Haltern, auf ebenem Boden."
+  },
+  {
+   "name": "Luft zur Schiene",
+   "value": "{kante as length:0}",
+   "warn": "1 mm - kante"
+  },
+  {
+   "name": "Luft über der Fußleiste",
+   "value": "{leiste as length:1}",
+   "warn": "3 mm - leiste",
+   "note": "Nur Scheibe 1, an der tiefsten Stelle beim Herausnehmen. Dort liegt auch das Netzkabel."
+  }
+ ],
+ "marks": [
+  {
+   "at": [
+    "halter_3l.xmax",
+    "nuty - 40 mm",
+    "rail + 10 mm"
+   ],
+   "text": "Halter am Sparren"
+  }
+ ]
+}

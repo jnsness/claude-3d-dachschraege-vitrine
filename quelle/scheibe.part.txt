@@ -1,0 +1,28 @@
+partdown 3
+part "Acrylscheibe" {
+  material "Acrylic"
+  color "#dbeef2"
+  bought
+  designation "Acrylglas XT klar, {t:mm} mm, Formzuschnitt {breite:mm} x {h:mm} mm: oben {zunge:mm} mm breit, Absatz links {links:mm} mm, rechts {rechts:mm} mm, Absatzhöhe {schulter:mm} mm, Innenecken R{radius:mm}, Kanten poliert"
+  or made by laser, material "Acrylic"
+
+  param zunge = 767 mm in 400..1000 mm "Breite oben, zwischen den Sparren"
+  param links = 62 mm in 20..200 mm "Absatz links"
+  param rechts = 62 mm in 20..200 mm "Absatz rechts"
+  param schulter = 336 mm in 200..500 mm "Höhe der Absätze"
+  param h = 553 mm in 350..800 mm "Gesamthöhe"
+  param t = 5 mm in 4..6 mm "Scheibenstärke"
+  param radius = 5 mm in 3..15 mm "Radius der Innenecken"
+  let breite = links + zunge + rechts
+
+  // Unten breit bis unter die Sparrenmitte, oben schmal zwischen den Sparren.
+  // why: Runde Innenecken, weil Acryl an scharfen Ecken leicht einreißt.
+  sketch plan on xz(-t / 2) {
+    unten = rect(breite, schulter, center: [breite / 2, schulter / 2])
+    oben = rect(zunge, h - schulter / 2, center: [links + zunge / 2, (h + schulter / 2) / 2])
+    ecken = rect(zunge + 2 * radius, radius, center: [links + zunge / 2, schulter + radius / 2]) - circle(r: radius, center: [links - radius, schulter + radius]) - circle(r: radius, center: [links + zunge + radius, schulter + radius])
+    outline = unten + oben + ecken
+  }
+  scheibe = extrude(plan, t)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

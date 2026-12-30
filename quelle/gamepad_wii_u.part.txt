@@ -1,0 +1,27 @@
+partdown 3
+part "Wii U GamePad" {
+  color "#1c1d20"
+  bought
+  designation ""
+  // rough: vereinfachte Form, liegt flach, ohne Kabel und Logos.
+  // Außenmaß 259 x 135 x 41 mm.
+  mass 0.5 kg
+  sketch plan on xy {
+  umriss = rect(259 mm, 135 mm, center: [0 mm, 0 mm], corner: 26 mm)
+  }
+  korpus = extrude(plan, 23 mm)
+  sketch bild_plan on korpus.top { bild = rect(138 mm, 78 mm, center: [0 mm, 0 mm], corner: 2 mm) }
+  bild = cut(bild_plan, depth: 1 mm)
+  sketch sticks_plan on xy(22 mm) { sticks = circle(d: 18 mm, center: [-98 mm, 34 mm]) + circle(d: 18 mm, center: [98 mm, 34 mm]) }
+  sticks = extrude(sticks_plan, 18 mm)
+  sketch kreuz_plan on xy(22 mm) { kreuz = rect(22 mm, 7 mm, center: [-98 mm, -4 mm], corner: 1 mm) + rect(7 mm, 22 mm, center: [-98 mm, -4 mm], corner: 1 mm) }
+  kreuz = extrude(kreuz_plan, 4 mm)
+  sketch knoepfe_plan on xy(22 mm) { knoepfe = circle(d: 9 mm, center: [98 mm, 8 mm]) + circle(d: 9 mm, center: [98 mm, -14 mm]) + circle(d: 9 mm, center: [87 mm, -3 mm]) + circle(d: 9 mm, center: [109 mm, -3 mm]) }
+  knoepfe = extrude(knoepfe_plan, 4 mm)
+  
+  color bild "#3f5866"
+  color sticks "#3a3c41"
+  color kreuz "#4a4d53"
+  color knoepfe "#c9ccd0"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

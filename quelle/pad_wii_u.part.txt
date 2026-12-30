@@ -1,0 +1,24 @@
+partdown 3
+part "Wii U Pro Controller" {
+  color "#1f2023"
+  bought
+  designation ""
+  // rough: vereinfachte Form, liegt flach, ohne Kabel und Logos.
+  // Außenmaß 160 x 110 x 38 mm.
+  mass 0.23 kg
+  sketch plan on xy {
+  umriss = rect(150 mm, 62 mm, center: [0 mm, 24 mm], corner: 28 mm) + rect(42 mm, 108 mm, center: [-59 mm, 0 mm], corner: 20 mm) + rect(42 mm, 108 mm, center: [59 mm, 0 mm], corner: 20 mm)
+  }
+  korpus = extrude(plan, 28 mm)
+  sketch sticks_plan on xy(27 mm) { sticks = circle(d: 18 mm, center: [-52 mm, 34 mm]) + circle(d: 18 mm, center: [52 mm, 34 mm]) }
+  sticks = extrude(sticks_plan, 11 mm)
+  sketch kreuz_plan on xy(27 mm) { kreuz = rect(22 mm, 7 mm, center: [-28 mm, 12 mm], corner: 1 mm) + rect(7 mm, 22 mm, center: [-28 mm, 12 mm], corner: 1 mm) }
+  kreuz = extrude(kreuz_plan, 4 mm)
+  sketch knoepfe_plan on xy(27 mm) { knoepfe = circle(d: 9 mm, center: [28 mm, 22 mm]) + circle(d: 9 mm, center: [28 mm, 2 mm]) + circle(d: 9 mm, center: [18 mm, 12 mm]) + circle(d: 9 mm, center: [38 mm, 12 mm]) }
+  knoepfe = extrude(knoepfe_plan, 4 mm)
+  
+  color sticks "#4a4d53"
+  color kreuz "#55585f"
+  color knoepfe "#c9ccd0"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

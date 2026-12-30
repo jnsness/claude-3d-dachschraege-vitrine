@@ -1,0 +1,38 @@
+:root{--grund:#f7f6f3;--flaeche:#fff;--text:#25231f;--leise:#6a655c;--linie:#dcd8cf;--akzent:#8a4b1f;--auf:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
+body{margin:0;background:var(--grund);color:var(--text);font:17px/1.55 system-ui,sans-serif}
+header,main,footer{max-width:68rem;margin:auto;padding:0 1.25rem}
+header{padding-top:2rem;padding-bottom:1rem}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0 0 .4rem;text-wrap:balance}
+header p{margin:0;color:var(--leise);max-width:42rem}
+h2{font-size:1.6rem;margin:3rem 0 .8rem}h3{font-size:1.1rem;margin:1.8rem 0 .4rem}
+p,li{max-width:46rem}a{color:var(--akzent)}
+nav{scrollbar-width:none;position:sticky;top:0;z-index:5;display:flex;gap:1.3rem;overflow-x:auto;padding:.7rem max(1.25rem,calc((100% - 68rem)/2 + 1.25rem));background:var(--grund);border-bottom:1px solid var(--linie)}
+nav a{white-space:nowrap;text-decoration:none;color:var(--text)}nav a:hover{color:var(--akzent)}
+#buehne{position:relative;height:min(68vh,42rem);background:#d9d5cd}
+#bild{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#status{position:absolute;inset:auto 0 45%;text-align:center;margin:auto}
+#teil{position:absolute;left:1rem;bottom:1rem;padding:.45rem .8rem;background:var(--flaeche);border-radius:.4rem;font-size:.95rem}
+.bedienung{display:flex;flex-wrap:wrap;gap:.8rem 2rem;max-width:68rem;margin:auto;padding:1rem 1.25rem 0}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;min-width:0}
+legend{font-size:.85rem;color:var(--leise);padding:0;margin-bottom:.2rem}
+button{font:inherit;font-size:.95rem;padding:.35rem .75rem;min-height:2.4rem;border:1px solid var(--linie);border-radius:.4rem;background:var(--flaeche);color:var(--text);cursor:pointer}
+button:hover{border-color:var(--akzent)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+label{display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem}input{accent-color:var(--akzent)}
+#schrittname{min-width:15rem}#kelvinwert{min-width:4.2rem;font-variant-numeric:tabular-nums}
+.klein{font-size:.9rem;color:var(--leise);max-width:68rem;margin:.8rem auto 0;padding:0 1.25rem}
+.wichtig{background:#f6e7d8;padding:.8rem 1rem;border-radius:.4rem}
+.tabelle{overflow-x:auto}table{border-collapse:collapse;margin:.8rem 0;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.45rem 1.4rem .45rem 0;border-bottom:1px solid var(--linie);white-space:nowrap}th{font-weight:600}
+#zeichnungen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1rem;margin:1rem 0}
+figure{margin:0;background:var(--flaeche);border:1px solid var(--linie);border-radius:.5rem;padding:.8rem}
+figcaption{font-weight:600}svg{display:block;width:100%;height:auto}svg text{font:30px system-ui,sans-serif;fill:var(--text)}
+.liste{list-style:none;padding:0}.liste li{padding:.55rem 0;border-bottom:1px solid var(--linie)}.liste span{color:var(--leise)}
+.schritte{padding-left:1.6rem}.schritte li{margin:0 0 1.1rem;padding-left:.3rem}.schritte strong{margin-right:.7rem}
+.schritte p{margin:.2rem 0;white-space:pre-line}.schritte button{font-size:.85rem;min-height:0;padding:.1rem .6rem}
+footer{margin-top:3rem;padding-bottom:2rem;color:var(--leise);font-size:.9rem}
+@media(max-width:40rem){#buehne{height:56vh}#schrittname{min-width:0;flex:1}.bau{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.modell,button{display:none!important}body{background:#fff;font-size:11pt}figure,li{break-inside:avoid}#zeichnungen{grid-template-columns:1fr 1fr}}

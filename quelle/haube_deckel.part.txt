@@ -1,0 +1,17 @@
+partdown 3
+part "Technikhaube, Deckel" {
+  material "Melamine-faced chipboard" (density: 680 kg/m3)
+  color "#f4f3ef"
+  made by saw then drill
+  or made by cnc_router
+
+  param width = 127 mm in 90..180 mm "Breite"
+  param length = 260 mm in 200..320 mm "Tiefe der Haube"
+  param t = 16 mm in 12..22 mm "Stärke"
+  // Liegt auf Seite und Front, Werkskante nach vorn.
+  sketch plan on xy { outline = rect(width, length, center: [width / 2, length / 2]) }
+  brett = extrude(plan, t)
+  // Drei Schrauben in die Seite, zwei in die Front. Damit wird aus drei Brettern eine Haube zum Abheben.
+  schrauben = hole(brett.top, at: [[width - 8 mm, 60 mm], [width - 8 mm, length / 2], [width - 8 mm, length - 40 mm], [35 mm, 8 mm], [80 mm, 8 mm]], d: 4 mm, countersink_d: 8 mm)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

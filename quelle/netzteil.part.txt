@@ -1,0 +1,14 @@
+partdown 3
+part "LED-Netzteil 24 V" {
+  mass 350 g
+  color "#3a3d42"
+  bought
+  designation "Fertiges Netzteil 24 V DC, 60 W, geschlossenes Kunststoffgehäuse mit abnehmbarem Netzkabel, höchstens 135 x 60 x 40 mm, vom Hersteller für den Einbau in Möbel freigegeben (zum Beispiel MM-Zeichen)"
+  // rough: Größtmaß, das in die Haube passt. Übliche 60-W-Geräte sind etwas kleiner. Vor dem Kauf vergleichen.
+  param length = 135 mm in 80..150 mm "Länge höchstens"
+  param width = 60 mm in 40..65 mm "Breite höchstens"
+  param h = 40 mm in 25..45 mm "Höhe höchstens"
+  sketch plan on xy { outline = rect(width, length, center: [width / 2, length / 2], corner: 5 mm) }
+  gehaeuse = extrude(plan, h)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

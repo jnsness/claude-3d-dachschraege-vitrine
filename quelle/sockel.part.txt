@@ -1,0 +1,14 @@
+partdown 3
+part "Sockelleiste (vorhanden)" {
+  material "MDF" (density: 750 kg/m3)
+  color "#f3f2ee"
+  bought
+  designation ""
+  param width = 770 mm in 400..1000 mm "Breite des Fachs"
+  // rough: angenommen wie die gemessenen Leisten an den Seiten, 20 x 65 mm. Vor Ort prüfen.
+  param h = 65 mm in 30..120 mm "Höhe"
+  param t = 20 mm in 8..30 mm "Tiefe"
+  sketch plan on xy { outline = rect(width, t, center: [width / 2, -t / 2]) }
+  leiste = extrude(plan, h)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

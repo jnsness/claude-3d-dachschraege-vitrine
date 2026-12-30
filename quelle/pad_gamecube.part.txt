@@ -1,0 +1,33 @@
+partdown 3
+part "GameCube-Controller" {
+  color "#5b4f9e"
+  bought
+  designation ""
+  // rough: vereinfachte Form, liegt flach, ohne Kabel und Logos.
+  // Außenmaß 140 x 100 x 65 mm.
+  mass 0.2 kg
+  sketch plan on xy {
+  umriss = circle(d: 56 mm, center: [-42 mm, 22 mm]) + circle(d: 56 mm, center: [42 mm, 22 mm]) + rect(84 mm, 40 mm, center: [0 mm, 26 mm], corner: 1 mm) + rect(32 mm, 86 mm, center: [-52 mm, -7 mm], corner: 15 mm) + rect(32 mm, 86 mm, center: [52 mm, -7 mm], corner: 15 mm)
+  }
+  korpus = extrude(plan, 40 mm)
+  sketch stick_plan on xy(39 mm) { stick = circle(d: 17 mm, center: [-42 mm, 24 mm]) }
+  stick = extrude(stick_plan, 26 mm)
+  sketch kreuz_plan on xy(39 mm) { kreuz = rect(20 mm, 6 mm, center: [-22 mm, -2 mm], corner: 1 mm) + rect(6 mm, 20 mm, center: [-22 mm, -2 mm], corner: 1 mm) }
+  kreuz = extrude(kreuz_plan, 5 mm)
+  sketch gruen_plan on xy(39 mm) { gruen = circle(d: 16 mm, center: [42 mm, 22 mm]) }
+  gruen = extrude(gruen_plan, 6 mm)
+  sketch rot_plan on xy(39 mm) { rot = circle(d: 9 mm, center: [27 mm, 12 mm]) }
+  rot = extrude(rot_plan, 6 mm)
+  sketch grau_plan on xy(39 mm) { grau = circle(d: 9 mm, center: [44 mm, 40 mm]) + circle(d: 9 mm, center: [59 mm, 24 mm]) }
+  grau = extrude(grau_plan, 6 mm)
+  sketch gelb_plan on xy(39 mm) { gelb = circle(d: 13 mm, center: [22 mm, -2 mm]) }
+  gelb = extrude(gelb_plan, 18 mm)
+  
+  color stick "#c9cbd0"
+  color kreuz "#c9cbd0"
+  color gruen "#2fa58d"
+  color rot "#c0392b"
+  color grau "#c9cbd0"
+  color gelb "#e6c02f"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

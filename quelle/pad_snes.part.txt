@@ -1,0 +1,30 @@
+partdown 3
+part "SNES-Controller" {
+  color "#cbcad0"
+  bought
+  designation ""
+  // rough: vereinfachte Form, liegt flach, ohne Kabel und Logos.
+  // Außenmaß 144 x 61 x 15 mm.
+  mass 0.1 kg
+  sketch plan on xy {
+  umriss = circle(d: 61 mm, center: [-41.5 mm, 0 mm]) + circle(d: 61 mm, center: [41.5 mm, 0 mm]) + rect(83 mm, 52 mm, center: [0 mm, 4 mm], corner: 1 mm)
+  }
+  korpus = extrude(plan, 12 mm)
+  sketch kreuz_plan on xy(11 mm) { kreuz = rect(22 mm, 7 mm, center: [-41 mm, 0 mm], corner: 1 mm) + rect(7 mm, 22 mm, center: [-41 mm, 0 mm], corner: 1 mm) }
+  kreuz = extrude(kreuz_plan, 4 mm)
+  sketch blau_plan on xy(11 mm) { blau = circle(d: 11 mm, center: [41 mm, 14 mm]) }
+  blau = extrude(blau_plan, 4 mm)
+  sketch rot_plan on xy(11 mm) { rot = circle(d: 11 mm, center: [55 mm, 0 mm]) }
+  rot = extrude(rot_plan, 4 mm)
+  sketch gelb_plan on xy(11 mm) { gelb = circle(d: 11 mm, center: [41 mm, -14 mm]) }
+  gelb = extrude(gelb_plan, 4 mm)
+  sketch gruen_plan on xy(11 mm) { gruen = circle(d: 11 mm, center: [27 mm, 0 mm]) }
+  gruen = extrude(gruen_plan, 4 mm)
+  
+  color kreuz "#3a3a40"
+  color blau "#3355a8"
+  color rot "#c0392b"
+  color gelb "#e0b93a"
+  color gruen "#3b8a4a"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

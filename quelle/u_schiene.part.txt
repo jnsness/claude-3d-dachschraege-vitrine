@@ -1,0 +1,15 @@
+partdown 3
+part "U-Profil" {
+  material "Aluminum 6063" (density: 2700 kg/m3)
+  color "#c9ccd0"
+  made by saw
+  or made by machine
+
+  param length = 1760 mm in 900..2000 mm "Länge"
+  param outer = 10 mm in 10..12 mm "Außenmaß"
+  param t = 1 mm in 1..1.5 mm "Wandstärke"
+  // Die Scheiben stehen lose in dieser Schiene.
+  sketch schnitt on yz { u = rect(outer, outer, center: [0, outer / 2]) - rect(outer - 2 * t, outer, center: [0, outer / 2 + t]) }
+  schiene = extrude(schnitt, length)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "LED-Lichtleiste 24 V" {
+  material "Aluminum 6061"
+  color "#c9ccd0"
+  bought
+  designation "LED-Eckprofil 45 Grad, 16 x 16 mm, mit Opalabdeckung und 24-V-CCT-Band 2700-6500 K (3-adrig, 10 mm breit), höchstens 10 W pro Meter, {length:mm} mm"
+
+  param length = 1760 mm in 300..2000 mm "Länge"
+  param leg = 16 mm in 12..20 mm "Schenkel"
+  // why: Der Nutzer will das Licht hinter der Scheibenschiene. Schräg nach hinten gedreht, damit die Leuchtfläche von vorn oben kaum zu sehen ist.
+  sketch schnitt on yz { ecke = polygon([[0, 0], [leg, 0], [leg, 1.5 mm], [1.5 mm, leg], [0, leg]]) }
+  profil = extrude(schnitt, length)
+  color profil.side(edge[2]) "#ffd9a0"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

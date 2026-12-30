@@ -1,0 +1,21 @@
+partdown 3
+part "Wii-Fernbedienung" {
+  color "#f2f3f3"
+  bought
+  designation ""
+  // rough: vereinfachte Form, liegt flach, ohne Kabel und Logos.
+  // Außenmaß 148 x 36 x 31 mm.
+  mass 0.1 kg
+  sketch plan on xy {
+  umriss = rect(148 mm, 36 mm, center: [0 mm, 0 mm], corner: 5 mm)
+  }
+  korpus = extrude(plan, 28 mm)
+  sketch kreuz_plan on xy(27 mm) { kreuz = rect(20 mm, 6 mm, center: [-55 mm, 0 mm], corner: 1 mm) + rect(6 mm, 20 mm, center: [-55 mm, 0 mm], corner: 1 mm) }
+  kreuz = extrude(kreuz_plan, 4 mm)
+  sketch tasten_plan on xy(27 mm) { tasten = circle(d: 13 mm, center: [-28 mm, 0 mm]) + circle(d: 6 mm, center: [-6 mm, -9 mm]) + circle(d: 6 mm, center: [-6 mm, 0 mm]) + circle(d: 6 mm, center: [-6 mm, 9 mm]) + circle(d: 8 mm, center: [32 mm, 0 mm]) + circle(d: 8 mm, center: [46 mm, 0 mm]) }
+  tasten = extrude(tasten_plan, 4 mm)
+  
+  color kreuz "#d5d8da"
+  color tasten "#c2dbe6"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

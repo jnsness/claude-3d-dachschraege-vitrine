@@ -1,0 +1,20 @@
+partdown 3
+part "Technikhaube, Front" {
+  material "Melamine-faced chipboard" (density: 680 kg/m3)
+  color "#f4f3ef"
+  made by saw
+  or made by cnc_router
+
+  param width = 111 mm in 80..160 mm "Breite"
+  param h = 110 mm in 70..130 mm "Höhe"
+  param t = 16 mm in 12..22 mm "Stärke"
+  param ecke_b = 24 mm in 15..40 mm "Ausschnitt unten links, Breite"
+  param ecke_h = 66 mm in 40..90 mm "Ausschnitt unten links, Höhe"
+  // Verdeckt die Technik von vorn. Unten links sitzt die Fußleiste, darüber kommen Netzkabel und Lichtkabel durch.
+  sketch plan on xz { outline = rect(width, h, center: [width / 2, h / 2]) }
+  brett = extrude(plan, t)
+  // Nach unten und links offen, so lässt sich die Haube über die liegenden Kabel stellen.
+  sketch ecke on xz { kabel_eck = rect(ecke_b, ecke_h, center: [ecke_b / 2, ecke_h / 2]) }
+  kabelecke = cut(ecke)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

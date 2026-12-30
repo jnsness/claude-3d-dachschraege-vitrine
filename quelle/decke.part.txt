@@ -1,0 +1,22 @@
+partdown 3
+part "Dachschalung (vorhanden)" {
+  material "Spruce" (density: 450 kg/m3)
+  color "#c07a45"
+  bought
+  designation ""
+  param width = 3635 mm in 2000..5000 mm "Breite"
+  param depth = 500 mm in 350..650 mm "Tiefe ab Wand"
+  param ceiling_low = 235 mm in 100..500 mm "Deckenhöhe an der Wand"
+  param ceiling_high = 580 mm in 400..900 mm "Deckenhöhe vorn"
+  param top = 1200 mm in 700..2400 mm "Gezeigte Höhe der Schräge"
+  let s = (ceiling_high - ceiling_low) / depth
+  let fugen = formula(d, is: polygon([[-d, ceiling_low + s * d - 1 mm], [-d - 5 mm, ceiling_low + s * d + 6 mm], [-d - 10 mm, ceiling_low + s * (d + 10 mm) - 1 mm]]))
+  let a = atan(s)
+  let ende = (top - ceiling_low) / s
+  sketch side on yz { profil = polygon([[0, ceiling_low], [0, ceiling_low + 19 mm], [-ende + 19 mm * cos(a) * sin(a), top + 19 mm * cos(a) * cos(a)], [-ende, top]]) }
+  schalung = extrude(side, width)
+  // rough: Nuten der Profilbretter, Abstand geschätzt.
+  sketch v on yz { nuten = fugen(80 mm) + fugen(160 mm) + fugen(240 mm) + fugen(320 mm) + fugen(400 mm) + fugen(480 mm) + fugen(560 mm) + fugen(640 mm) + fugen(720 mm) + fugen(800 mm) + fugen(880 mm) + fugen(960 mm) + fugen(1040 mm) + fugen(1120 mm) + fugen(1200 mm) + fugen(1280 mm) + fugen(1360 mm) }
+  nuten = cut(v)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

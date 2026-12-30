@@ -1,0 +1,23 @@
+partdown 3
+part "Game-Boy-Spiele" {
+  color "#9a9ba3"
+  bought
+  designation ""
+  // rough: eine Reihe Spiele als Block mit Fugen, ohne Bilder. Gewicht je Spiel geschätzt.
+  param n: count = 15 in 3..30 "Anzahl Spiele"
+  param dick = 23 mm in 13.8..34.5 mm "Dicke je Spiel"
+  param tief = 127 mm in 83..152 mm "Tiefe"
+  param hoch = 127 mm in 102..184 mm "Höhe"
+  mass 0.1 kg * n
+  let lang = n * dick
+  sketch plan on xy { umriss = rect(lang, tief) }
+  block = extrude(plan, hoch)
+  let fugen = row(from: [dick - lang / 2, 0], to: [lang / 2 - dick, 0], count: n - 1)
+  sketch oben_plan on block.top { fuge = repeat(rect(0.8 mm, tief), at: fugen) }
+  sketch vorn_plan on block.front { fuge = repeat(rect(0.8 mm, 2 * hoch), at: fugen) }
+  fugen_oben = cut(oben_plan, depth: 2 mm)
+  fugen_vorn = cut(vorn_plan, depth: 2 mm)
+  color block.top "#8a8b95"
+  color block.front "#5a6b8c"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

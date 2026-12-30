@@ -1,0 +1,24 @@
+partdown 3
+part "PlayStation 2" {
+  color "#17181b"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 301 mm in 241..361 mm "Breite"
+  param d = 182 mm in 146..218 mm "Tiefe"
+  param h = 78 mm in 62..94 mm "Höhe"
+  mass 2.2 kg
+  sketch unten_plan on xy { umriss = rect(w - 24 mm, d - 8 mm, center: [0, 4 mm]) }
+  unten = extrude(unten_plan, h * 0.5)
+  sketch oben_plan on xy(h * 0.48) { umriss = rect(w, d, corner: 2 mm) }
+  oben = extrude(oben_plan, h * 0.52)
+  sketch rippen_plan on oben.top { rippen = repeat(rect(2.5 mm, d - 20 mm), at: row(from: [-w * 0.44, 0], to: [-w * 0.1, 0], count: 9)) }
+  rippen = cut(rippen_plan, depth: 2 mm)
+  sketch lade_plan on oben.front { lade = rect(146 mm, 15 mm, center: [50 mm, h * 0.78], corner: 1 mm) }
+  lade = cut(lade_plan, depth: 1.5 mm)
+  sketch ports on unten.front { buchsen = repeat(rect(46 mm, 22 mm, corner: 2 mm), at: [[-100 mm, h * 0.25], [-46 mm, h * 0.25]]) }
+  buchsen = cut(ports, depth: 3 mm)
+  color lade "#34363c"
+  color buchsen "#3f424a"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

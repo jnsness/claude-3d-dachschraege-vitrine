@@ -1,0 +1,17 @@
+partdown 3
+part "Akustikpanel rechts (vorhanden)" {
+  material "MDF" (density: 750 kg/m3)
+  color "#b08a5e"
+  bought
+  designation ""
+  // why: Laut Nutzer etwa so tief wie die Fußleiste. Genaue Tiefe vor Ort messen.
+  param t = 20 mm in 8..40 mm "Tiefe"
+  param unten = 65 mm in 0..150 mm "Unterkante"
+  param reach = 700 mm in 300..1500 mm "Gezeigte Länge"
+  param rafter_low = 15 mm in 0..60 mm "Sparrenunterkante an der Wand"
+  param slope: ratio = 0.69 in 0.3..1.5 "Steigung des Sparrens"
+  // rough: Glatt gezeichnet, ohne die senkrechten Lamellen. Endet knapp unter dem Sparren.
+  sketch side on yz { profil = polygon([[-(unten - rafter_low + 2 mm) / slope, unten + 0.1 mm], [-reach, rafter_low - 1 mm + slope * reach], [-reach, unten + 0.1 mm]]) }
+  panel = extrude(side, t)
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

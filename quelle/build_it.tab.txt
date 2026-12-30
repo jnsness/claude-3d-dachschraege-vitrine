@@ -1,0 +1,1042 @@
+{
+ "title": "Build it",
+ "about": "Zuschnitt, Einkauf und Montage der Vitrine",
+ "show": "build",
+ "format": "4.163",
+ "inputs": [
+  "700 mm <= main.b1 <= 800 mm",
+  "700 mm <= main.b2 <= 800 mm",
+  "700 mm <= main.b3 <= 800 mm",
+  "700 mm <= main.b4 <= 800 mm",
+  "100 mm <= main.rw <= 130 mm",
+  "85 mm <= main.rwo <= 100 mm",
+  "2 mm <= main.fuge <= 5 mm",
+  "560 mm <= main.ceiling_high <= 600 mm",
+  "225 mm <= main.ceiling_low <= 245 mm",
+  "5 mm <= main.rafter_low <= 30 mm",
+  "340 mm <= main.rafter_high <= 380 mm",
+  "480 mm <= main.depth <= 515 mm",
+  "490 mm <= main.board <= 510 mm"
+ ],
+ "before": [
+  {
+   "title": "Nische in jedem Fach nachmessen",
+   "note": "Miss jede Breite zwischen den Sparren und die Breite zwischen den Fußleisten und darüber von Wand zu Wand, alles vorn und hinten.\nIm Modell sind es {(main.total - 2 * main.leiste_t) as length} zwischen den Fußleisten, du hast 3550 mm gemessen.\nMiss auch, wie weit das Akustikpanel rechts von der Wand absteht. Im Modell sind es {main.panel_t as length}.\nMiss die Höhe unter jedem Sparren, direkt an der Wand und 52 cm davor.\nWeicht etwas ab, trag deine Maße im Modell ein, bevor du sägst.\nPrüfe die Leisten an den Seiten ({main.leiste_h as length} hoch, {main.leiste_t as length} tief) und ob die an der niedrigen Wand genauso tief ist.",
+   "do": {
+    "tool": "tape_measure",
+    "does": "nothing",
+    "scrap": [
+     "770 mm",
+     "300 mm",
+     "16 mm",
+     "plywood"
+    ],
+    "along": [
+     [
+      "-385 mm",
+      0,
+      "16 mm"
+     ],
+     [
+      "385 mm",
+      0,
+      "16 mm"
+     ]
+    ]
+   }
+  }
+ ],
+ "buy": [
+  {
+   "name": "Möbelbauplatte weiß, 16 mm, 2000 × 500 mm",
+   "note": "Beschichtete Spanplatte mit Kante an den Längsseiten.\nStatt der dritten Platte reicht ein gleich dickes, weißes Reststück ab 70 × 50 cm für die acht Stützen, wenn du alle drei Haubenteile aus den Abschnitten der Bodenplatten sägst.",
+   "size": [
+    "2000 mm",
+    "500 mm",
+    "16 mm"
+   ],
+   "color": "#f4f3ef",
+   "turn": true,
+   "kerf": "3 mm",
+   "holdable": [
+    "250 mm",
+    "100 mm"
+   ],
+   "pieces": [
+    "boden.part",
+    "stuetze.part",
+    "haube_seite.part",
+    "haube_deckel.part",
+    "haube_front.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Teile auf den Platten anzeichnen",
+     "note": "Zwei Platten: je eine Bodenplatte. Aus dem einen Abschnitt kommt der Haubendeckel, aus dem anderen die Haubenseite. Dritte Platte: acht Stützen und die Haubenfront.\nDie sauberere Werkskante zeigt nach vorn.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Platten zuschneiden",
+    "note": "Feinzahniges Sägeblatt nehmen.\nTauchsäge: gute Seite nach unten, mit Führungsschiene. Tischsäge: gute Seite nach oben.\nPlatte und Abschnitt abstützen. Schutzbrille, Gehörschutz und Absaugung.\nKleine Stücke nur mit Anschlag und Schiebestock sägen.",
+    "do": {
+     "tool": "circular_saw",
+     "in": "clamps",
+     "using": "straightedge"
+    }
+   }
+  },
+  {
+   "name": "Alu-U-Profil 10 × 10 × 10 × 1 mm, 2 m",
+   "note": "Innen müssen 8 mm frei sein.",
+   "size": [
+    "2000 mm",
+    "10 mm",
+    "10 mm"
+   ],
+   "color": "#c9ccd0",
+   "kerf": "2 mm",
+   "holdable": [
+    "100 mm",
+    "10 mm"
+   ],
+   "pieces": [
+    "u_schiene.part",
+    "halter.part"
+   ],
+   "step": {
+    "mark": {
+     "title": "Schienen und Halter anzeichnen",
+     "note": "Zwei lange Schienen und acht kurze Halter.",
+     "do": [
+      "tape_measure",
+      "square"
+     ]
+    },
+    "title": "Alu-Profil ablängen",
+    "note": "Mit der Metallsäge, das Profil dicht neben dem Schnitt einspannen.\nKanten danach entgraten, sie sind scharf. Schutzbrille tragen.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Senkkopfschrauben 3 × 16 mm",
+   "note": "Für die acht Halter.",
+   "count": 10
+  },
+  {
+   "name": "Montagekleber für glatte Flächen, Kartusche",
+   "count": 1
+  },
+  {
+   "name": "Doppelseitiges Montageband, klar",
+   "count": 1,
+   "note": "Für Lichtprofile, Zwischenböden, Netzteil und Controller, nach Wunsch zusätzlich unter den Stützen."
+  },
+  {
+   "name": "LED-Kabel 3 × 0,75 mm², weiß, 1 m",
+   "note": "Vom Controller zum Licht und für die Verbindung in der Mitte. Dazu passende Klemmen.",
+   "count": 1
+  },
+  {
+   "name": "Dübelspitzen 8 mm (Zentrierspitzen)",
+   "note": "Übertragen die Löcher der Stütze genau auf die Bodenplatte.",
+   "count": 1
+  },
+  {
+   "name": "Holzleim, kleine Flasche",
+   "count": 1
+  },
+  {
+   "name": "Spanplattenschrauben 3,5 × 40 mm, Senkkopf",
+   "note": "Fünf Stück für die Technikhaube, dazu weiße Abdeckkappen.",
+   "count": 8
+  },
+  {
+   "name": "Kantenumleimer weiß, 20 mm breit, zum Aufbügeln",
+   "note": "Nach Wunsch, für die rechte Schnittkante am Haubendeckel.",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Tauchsäge mit Führungsschiene oder Tischsäge",
+  "Metallsäge und Feile",
+  "Akkuschrauber",
+  "Stichsäge",
+  "Bohrer 2, 2,5, 3,5 und 4 mm, Holzbohrer 8 und 12 mm mit Tiefenstopp, Senker",
+  "Maßband, Winkel und Bleistift",
+  "Cutter und Pappe für die Schablone",
+  "Schutzbrille und Gehörschutz"
+ ],
+ "making": [
+  {
+   "parts": [
+    "halter.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Loch in jeden Halter bohren",
+     "note": "Mittig durch den Rücken, 3,5 mm. Ankörnen, damit der Bohrer nicht wegläuft.\nMit der Zange oder im Schraubstock halten, nie in der Hand.",
+     "do": [
+      {
+       "tool": "center_punch",
+       "on": "schraube",
+       "up": "-x",
+       "in": "vise"
+      },
+      {
+       "tool": "drill",
+       "on": "schraube",
+       "up": "-x",
+       "in": "vise"
+      }
+     ]
+    }
+   ],
+   "blank": [
+    "10 mm",
+    "10 mm",
+    "25 mm",
+    "bar"
+   ]
+  },
+  {
+   "parts": [
+    "stuetze.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Dübellöcher unten in die Stützen",
+     "note": "Zwei Löcher je Stütze in die untere Schnittkante, je {main.rand as length} von vorn und hinten, genau mittig in der Plattenstärke.\n8 mm, {stuetze_1l.duebel_t as length} tief, Tiefenstopp setzen. Mit 3 mm vorbohren und zwischen Zulagen einspannen, sonst platzt die Spanplatte.",
+     "do": {
+      "tool": "drill",
+      "on": "duebelloecher",
+      "up": "-z",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "boden.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Dübellöcher in die Bodenplatten",
+     "note": "Mitte der Stützen ab linkem Plattenende.\nLinke Platte: {boden_links.s1 as length}, {boden_links.s2 as length}, {boden_links.s3 as length}, {boden_links.s4 as length}.\nRechte Platte: {boden_rechts.s1 as length}, {boden_rechts.s2 as length}, {boden_rechts.s3 as length}, {boden_rechts.s4 as length}.\nAlle Stützen stehen {(stuetze_1l.ymin - boden_links.ymin) as length} hinter der vorderen Plattenkante.\nDübelspitzen in die Stütze stecken, ausrichten und andrücken: Das zeigt beide Bohrpunkte.\nNur {boden_links.duebel_t as length} tief bohren, darunter bleiben 6 mm stehen. Tiefenstopp vorher am Reststück prüfen.",
+     "do": {
+      "tool": "drill",
+      "on": "duebelloecher",
+      "up": "z",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "haube_seite.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Lüftungslöcher in die Haubenseite",
+     "note": "Zwei Reihen mit je acht Löchern, 12 mm, Mitte 18 mm von Ober- und Unterkante.\nReststück unterlegen und fest anspannen, dann platzt die Rückseite nicht aus.",
+     "do": {
+      "tool": "drill",
+      "on": "lueftung",
+      "up": "x",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "haube_front.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Kabelecke in die Haubenfront sägen",
+     "note": "Unten links {haube_front.ecke_b as length} breit und {haube_front.ecke_h as length} hoch mit der Stichsäge ausschneiden. Dort sitzt die Fußleiste, darüber laufen die Kabel. Kante mit Schleifpapier brechen, damit kein Kabel scheuert.",
+     "do": {
+      "tool": "jigsaw",
+      "on": "kabelecke",
+      "up": "-y",
+      "in": "clamps"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "haube_deckel.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Schraubenlöcher in den Deckel",
+     "note": "Fünf Löcher 4 mm, 8 mm vom Rand, oben ansenken.",
+     "do": [
+      {
+       "tool": "drill",
+       "on": "schrauben",
+       "up": "z",
+       "in": "clamps"
+      },
+      {
+       "tool": "countersink",
+       "on": "schrauben",
+       "up": "z",
+       "in": "clamps"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "scheibe_1",
+  "scheibe_2",
+  "scheibe_3",
+  "scheibe_4"
+ ],
+ "steps": [
+  {
+   "title": "Nische frei räumen",
+   "note": "Balken, Wand und Fußleisten bleiben, wie sie sind. Es wird nichts verkleidet.",
+   "moves": [
+    {
+     "add": "wand_links",
+     "on": "kniestock",
+     "from": "-x"
+    },
+    {
+     "add": "wand_rechts",
+     "on": "kniestock",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "sockel_1",
+      "sockel_2",
+      "sockel_3",
+      "sockel_4"
+     ],
+     "on": "kniestock",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "decke"
+     ],
+     "on": "kniestock",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "sparren_1",
+      "sparren_2",
+      "sparren_3",
+      "sparren_4",
+      "sparren_5"
+     ],
+     "on": "decke",
+     "from": "-z"
+    },
+    {
+     "add": "fussleiste_links",
+     "on": "wand_links",
+     "from": "-y"
+    },
+    {
+     "add": "fussleiste_rechts",
+     "on": "wand_rechts",
+     "from": "-y"
+    },
+    {
+     "add": "akustikpanel",
+     "on": "wand_rechts",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Bodenplatten einlegen",
+   "note": "Beide Platten gerade unter die Sparren schieben. Hinten bleiben {main.back_gap as length} Luft zur Wand, außen je {main.fuge as length} bis zur Fußleiste.\nIst die Nische 7 mm breiter als im Modell, sind es außen je etwa 6 mm. Das ist in Ordnung, die Platten mittig ausrichten.\nSie liegen lose, die Fuge verschwindet unter dem mittleren Sparren.",
+   "moves": [
+    {
+     "add": "boden_links",
+     "on": "sockel_1",
+     "from": "-y"
+    },
+    {
+     "add": "boden_rechts",
+     "on": "sockel_4",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Schienen vorn aufkleben",
+   "note": "Bündig mit der Vorderkante, dünn mit Montagekleber. In der Mitte stoßen sie zusammen, außen bleiben etwa 8 mm frei.\nKleber nach Packung trocknen lassen, keinen Kleber in die Rinne bringen.",
+   "moves": [
+    {
+     "add": "schiene_links",
+     "on": "boden_links",
+     "from": "-y"
+    },
+    {
+     "add": "schiene_rechts",
+     "on": "boden_rechts",
+     "from": "-y"
+    }
+   ],
+   "do": {
+    "tool": "caulk_gun",
+    "on": "joints"
+   }
+  },
+  {
+   "title": "Licht aufkleben und anklemmen",
+   "note": "Eckprofile auf {licht_vorn_links.length as length} kürzen, das Band nur an einer Schnittmarke.\nDirekt hinter die Schiene setzen, mit 1 mm Luft. Die Leuchtfläche zeigt schräg nach hinten oben, nicht zur Scheibe.\nMit Montageband befestigen, dann bleibt es austauschbar. In der Mitte das Band von links nach rechts verbinden.\nAlle drei Adern (Plus, warmweiß, kaltweiß) durchverbinden.\nHöchstens 10 Watt pro Meter, zusammen etwa 35 Watt.",
+   "moves": [
+    {
+     "add": "licht_vorn_links",
+     "on": "boden_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "15 mm"
+     ]
+    },
+    {
+     "add": "licht_vorn_rechts",
+     "on": "boden_rechts",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "15 mm"
+     ]
+    }
+   ],
+   "do": {
+    "tool": "tape",
+    "on": "joints"
+   }
+  },
+  {
+   "title": "Netzteil und Controller anschließen",
+   "note": "Zuerst beide 24-V-Kabel am Controller anklemmen, solange du gut herankommst. Dann den Controller hochkant knapp über der Fußleiste an die linke Wand kleben und das Netzteil daneben auf die Bodenplatte. Dazwischen und daneben Luft lassen.\nDas Netzkabel kommt vorn links über die Fußleiste herein und bleibt noch ausgesteckt. Nichts an 230 V selbst anschließen, nur ein fertiges Netzteil mit eigenem Kabel nehmen.\n24 V vom Netzteil an den Controller, das Band an V+, W und C. R, G und B bleiben frei.\nNetzteil, Controller und Band müssen alle 24 V können.",
+   "moves": [
+    {
+     "add": "led_controller",
+     "on": "wand_links",
+     "from": "+x"
+    },
+    {
+     "add": "netzteil",
+     "on": "boden_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "20 mm"
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "color": "#3a3d42",
+     "d": "4 mm",
+     "from": [
+      "netzteil",
+      "{netzteil.width / 2}",
+      "{netzteil.length}",
+      "{netzteil.h / 2}"
+     ],
+     "to": [
+      "led_controller",
+      "{led_controller.t / 2}",
+      "{led_controller.length}",
+      "{led_controller.width / 2}"
+     ],
+     "ends": [
+      "attached",
+      "attached"
+     ]
+    },
+    {
+     "color": "#f2f2f0",
+     "d": "4 mm",
+     "from": [
+      "led_controller",
+      "{led_controller.t / 2}",
+      0,
+      "{led_controller.width / 2}"
+     ],
+     "to": "licht_vorn_links",
+     "ends": [
+      "attached",
+      "screw"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Technikhaube zusammenschrauben",
+   "note": "Seite und Front auf eine ebene Fläche stellen, Deckel bündig auflegen.\nDurch den Deckel 2,5 mm vorbohren, 3,5 × 40 mm eindrehen: drei in die Seite, zwei in die Front. Köpfe mit weißen Kappen abdecken.",
+   "moves": [
+    {
+     "add": "haube_seite",
+     "on": "haube_deckel",
+     "from": "-z"
+    },
+    {
+     "add": "haube_front",
+     "on": "haube_deckel",
+     "from": "-z"
+    }
+   ],
+   "do": {
+    "tool": "cordless",
+    "on": "haube_deckel.schrauben"
+   }
+  },
+  {
+   "title": "Haube über die Technik stellen",
+   "note": "Leicht angehoben von vorn über Licht und Technik schieben, dann hinten absenken. Der Ausschnitt unten links greift über die Fußleiste und die Kabel darauf.\nNur hinstellen, nicht festkleben: Zum Öffnen Stecker ziehen, Scheibe 1 herausnehmen, Haube nach vorn abziehen.\nLöcher und offene Rückseite frei lassen, nichts auf den Deckel stellen.",
+   "moves": [
+    {
+     "add": "haube_deckel",
+     "on": "boden_links",
+     "from": "-y",
+     "slide": [
+      0,
+      "-60 mm",
+      "30 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Licht zwei Stunden testen",
+   "note": "Koppeln, dann mit aufgesetzter Haube zwei Stunden bei voller Helligkeit leuchten lassen und dabeibleiben.\nDanach Stecker ziehen, Haube abnehmen und Netzteil und Controller fühlen. Handwarm ist in Ordnung.\nIst etwas zu heiß zum Anfassen, nicht weiter benutzen und mehr Luft schaffen.",
+   "show": [
+    "netzteil",
+    "led_controller",
+    "licht_vorn_links"
+   ]
+  },
+  {
+   "title": "Halter an die Sparren schrauben",
+   "note": "Unterkante {halter_1l.zmin as length} über dem Fußboden, genau senkrecht über der Schiene. Mit Lot oder Wasserwaage prüfen.\nMit 2 mm vorbohren, 3 × 16 mm eindrehen, der Kopf muss flach sitzen.\nSparren nie einkerben, ansägen oder groß durchbohren, sie tragen das Dach.",
+   "moves": [
+    {
+     "add": "halter_1l",
+     "on": "sparren_1",
+     "from": "-y"
+    },
+    {
+     "add": "halter_1r",
+     "on": "sparren_2",
+     "from": "-y"
+    },
+    {
+     "add": "halter_2l",
+     "on": "sparren_2",
+     "from": "-y"
+    },
+    {
+     "add": "halter_2r",
+     "on": "sparren_3",
+     "from": "-y"
+    },
+    {
+     "add": "halter_3l",
+     "on": "sparren_3",
+     "from": "-y"
+    },
+    {
+     "add": "halter_3r",
+     "on": "sparren_4",
+     "from": "-y"
+    },
+    {
+     "add": "halter_4l",
+     "on": "sparren_4",
+     "from": "-y"
+    },
+    {
+     "add": "halter_4r",
+     "on": "sparren_5",
+     "from": "-y"
+    }
+   ],
+   "do": {
+    "tool": "cordless",
+    "on": [
+     "halter_1l.schraube",
+     "halter_1r.schraube",
+     "halter_2l.schraube",
+     "halter_2r.schraube",
+     "halter_3l.schraube",
+     "halter_3r.schraube",
+     "halter_4l.schraube",
+     "halter_4r.schraube"
+    ]
+   }
+  },
+  {
+   "title": "Schablonen testen, Scheiben bestellen",
+   "note": "Schneide jede Scheibe zuerst aus Pappe und setz sie ein: anheben, schwenken, absenken.\nÜbertrag Abweichungen ins Modell und bestell erst dann. Die Maße stehen in der Einkaufsliste.\nLuft lassen: {main.luft as length} zu Sparren, linker Wand und Akustikpanel, {main.fuge_acryl as length} zwischen den Scheiben, 15 mm unter Sparren und Decke.\nBestell die vier Zwischenböden gleich mit: Breite wie die Scheibe oben, {zwischenboden_1.depth as length} tief, {zwischenboden_1.t as length} dick.\nNur Scheibe 1 hat unten links einen Ausschnitt für die Fußleiste, {scheibe_1.ecke_b as length} breit und {scheibe_1.ecke_h as length} hoch. Darin läuft auch das Netzkabel, oben auf der Leiste.",
+   "show": [
+    "halter_1l",
+    "halter_1r",
+    "schiene_links"
+   ]
+  },
+  {
+   "title": "Stützen einstecken",
+   "note": "Je zwei Dübel in die Stütze leimen und trocknen lassen. Dann von oben in die Bodenplatte stecken, Werkskante nach vorn.\nUnten keinen Leim, so lassen sie sich wieder abziehen. Zusätzliches Montageband ist möglich.",
+   "moves": [
+    {
+     "add": [
+      "duebel_1lh",
+      "duebel_1lv",
+      "stuetze_1l"
+     ],
+     "on": "boden_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    },
+    {
+     "add": [
+      "duebel_1rh",
+      "duebel_1rv",
+      "stuetze_1r"
+     ],
+     "on": "boden_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    },
+    {
+     "add": [
+      "duebel_2lh",
+      "duebel_2lv",
+      "stuetze_2l"
+     ],
+     "on": "boden_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    },
+    {
+     "add": [
+      "duebel_2rh",
+      "duebel_2rv",
+      "stuetze_2r"
+     ],
+     "on": "boden_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    },
+    {
+     "add": [
+      "duebel_3lh",
+      "duebel_3lv",
+      "stuetze_3l"
+     ],
+     "on": "boden_rechts",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    },
+    {
+     "add": [
+      "duebel_3rh",
+      "duebel_3rv",
+      "stuetze_3r"
+     ],
+     "on": "boden_rechts",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    },
+    {
+     "add": [
+      "duebel_4lh",
+      "duebel_4lv",
+      "stuetze_4l"
+     ],
+     "on": "boden_rechts",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    },
+    {
+     "add": [
+      "duebel_4rh",
+      "duebel_4rv",
+      "stuetze_4r"
+     ],
+     "on": "boden_rechts",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    }
+   ],
+   "do": {
+    "tool": "glue",
+    "on": "joints"
+   }
+  },
+  {
+   "title": "Untere Geräte und Spiele einstellen",
+   "note": "Zuerst die Spiele nach hinten, dann Geräte und Controller davor.\nAtari- und Wii-U-Hüllen liegen auf der langen Kante, aufrecht sind sie zu hoch.\nVor den Lüftungslöchern der Technikhaube bleibt alles frei.\nDie Vitrine ist zum Ausstellen: keine Konsole hinter der Scheibe laufen lassen.",
+   "moves": [
+    {
+     "add": [
+      "spiele_atari_1",
+      "spiele_ps1_l",
+      "spiele_ps1_r",
+      "spiele_snes_l",
+      "spiele_snes_r"
+     ],
+     "on": "boden_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": [
+      "joystick_2",
+      "pad_snes_2"
+     ],
+     "on": "boden_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": [
+      "atari_1",
+      "joystick_1",
+      "ps1",
+      "pad_ps1_1",
+      "pad_ps1_2",
+      "snes",
+      "pad_snes_1",
+      "xbox"
+     ],
+     "on": "boden_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": [
+      "spiele_n64_l",
+      "spiele_n64_r",
+      "spiele_atari_2",
+      "spiele_wii_u_u"
+     ],
+     "on": "boden_rechts",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": [
+      "pad_xbox_2",
+      "pad_n64_1",
+      "pad_n64_2",
+      "joystick_4"
+     ],
+     "on": "boden_rechts",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    },
+    {
+     "add": [
+      "pad_xbox_1",
+      "n64",
+      "xbox_360",
+      "pad_360_1",
+      "pad_360_2",
+      "atari_2",
+      "joystick_3",
+      "wii_u",
+      "gamepad_wii_u",
+      "pad_wii_u"
+     ],
+     "on": "boden_rechts",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "18 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Zwischenböden auflegen",
+   "note": "Waagerecht von vorn zwischen die Sparren schieben, je {main.luft as length} Luft, und auf die Stützen senken.\nVorher klares Montageband oben auf die Stützen kleben, denn die Acrylplatte selbst hat keine Dübel.\nNicht an den Sparren festschrauben.",
+   "moves": [
+    {
+     "add": "zwischenboden_1",
+     "on": "stuetze_1l",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "15 mm"
+     ]
+    },
+    {
+     "add": "zwischenboden_2",
+     "on": "stuetze_2l",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "15 mm"
+     ]
+    },
+    {
+     "add": "zwischenboden_3",
+     "on": "stuetze_3l",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "15 mm"
+     ]
+    },
+    {
+     "add": "zwischenboden_4",
+     "on": "stuetze_4l",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "15 mm"
+     ]
+    }
+   ],
+   "do": {
+    "tool": "tape",
+    "on": "joints"
+   }
+  },
+  {
+   "title": "Obere Geräte und Spiele aufstellen",
+   "note": "Höchstens 8 kg je Boden, hier sind es geschätzt 5 bis 7 kg. Vor dem Einräumen einmal nachwiegen.\nSchweres über oder zwischen die Stützen stellen. Nicht auf die überstehenden Enden stützen, sonst kann der Boden kippen.\nMega Drive und Game Boy: Spiele und Gerät stehen zusammen auf einem Boden.",
+   "moves": [
+    {
+     "add": [
+      "spiele_mega_drive",
+      "mega_drive",
+      "pad_mega_1",
+      "pad_mega_2"
+     ],
+     "on": "zwischenboden_1",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "5 mm"
+     ]
+    },
+    {
+     "add": [
+      "spiele_game_boy",
+      "game_boy",
+      "modul_1",
+      "modul_2",
+      "pad_cube_1",
+      "spiele_gamecube",
+      "gamecube",
+      "pad_cube_2"
+     ],
+     "on": "zwischenboden_2",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "5 mm"
+     ]
+    },
+    {
+     "add": [
+      "wii",
+      "nunchuk_2",
+      "spiele_wii",
+      "ps2"
+     ],
+     "on": "zwischenboden_3",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "5 mm"
+     ]
+    },
+    {
+     "add": [
+      "fernbedienung_2",
+      "nunchuk_1",
+      "pad_ps2_1",
+      "pad_ps2_2"
+     ],
+     "on": "zwischenboden_3",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "5 mm"
+     ]
+    },
+    {
+     "add": [
+      "fernbedienung_1"
+     ],
+     "on": "zwischenboden_3",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "5 mm"
+     ]
+    },
+    {
+     "add": [
+      "spiele_wii_u_o",
+      "spiele_ps2",
+      "spiele_xbox",
+      "spiele_xbox_360"
+     ],
+     "on": "zwischenboden_4",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "5 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Scheiben einsetzen",
+   "note": "Folie abziehen. Scheibe unten etwa 35 mm vorn halten und oben von unten in beide Halter schieben.\nUnten über die Schiene schwenken und absenken. Links greift der Ausschnitt über die Fußleiste, rechts endet Scheibe 4 vor dem Akustikpanel. Bei Scheibe 1 liegt das Netzkabel flach oben auf der Leiste.\nHerausnehmen geht genau umgekehrt.",
+   "moves": [
+    {
+     "add": "scheibe_1",
+     "on": "schiene_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "11 mm"
+     ]
+    },
+    {
+     "add": "scheibe_2",
+     "on": "schiene_links",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "11 mm"
+     ]
+    },
+    {
+     "add": "scheibe_3",
+     "on": "schiene_rechts",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "11 mm"
+     ]
+    },
+    {
+     "add": "scheibe_4",
+     "on": "schiene_rechts",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "11 mm"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Wii U" {
+  color "#1c1d20"
+  bought
+  designation ""
+  // rough: vereinfachte Form ohne Logos, Außenmaße aus Datenblättern und Sammlerangaben, ohne Kabel.
+  param w = 172 mm in 138..206 mm "Breite"
+  param d = 269 mm in 215..323 mm "Tiefe"
+  param h = 46 mm in 37..55 mm "Höhe"
+  mass 1.6 kg
+  sketch plan on yz { umriss = rect(d, h, center: [0, h / 2], corner: 14 mm) }
+  korpus = extrude(plan, w, both: true)
+  sketch schlitz_plan on xz(d / 2) { schlitz = rect(124 mm, 5 mm, center: [0, h * 0.62], corner: 2 mm) + rect(46 mm, 6 mm, center: [0, h * 0.42], corner: 2 mm) }
+  schlitz = cut(schlitz_plan, depth: 5 mm)
+  color schlitz "#5a5d63"
+  frame bezug = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
