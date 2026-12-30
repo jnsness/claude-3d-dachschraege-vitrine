@@ -79,6 +79,36 @@ const wert = {
 };
 bl.forEach((v, i) => wert['boden_links.s' + (i + 1)] = v); br.forEach((v, i) => wert['boden_rechts.s' + (i + 1)] = v);
 const text = t => t?.replace(/\{\(?([^{}]*?)\)? as length[^}]*\}/g, (g, x) => { const v = wert[x] ?? P[x.replace('main.', '')]; if (v === undefined) throw Error('Unbekannter Wert ' + g); return `${String(runde(v)).replace('.', ',')} mm`; });
+// Cutlist: Teile und ihre Lage auf den Rohplatten (Werkskanten sind die langen Seiten)
+const S16 = 'Möbelbauplatte 16 mm', g = n => box[n].size, KERF = 3, PLATTE = [2000, 500], STANGE = 2000;
+const cut = [
+  { id: 'A', name: 'Bodenplatte links', n: 1, l: g('boden_links')[0], b: g('boden_links')[1], aus: S16, danach: '8 Dübellöcher 8 mm, 10 mm tief' },
+  { id: 'B', name: 'Bodenplatte rechts', n: 1, l: g('boden_rechts')[0], b: g('boden_rechts')[1], aus: S16, danach: '8 Dübellöcher 8 mm, 10 mm tief' },
+  { id: 'C', name: 'Stütze', n: 8, l: g('stuetze_1l')[1], b: g('stuetze_1l')[2], aus: S16, danach: 'je 2 Dübellöcher 8 mm, 22 mm tief' },
+  { id: 'D', name: 'Technikhaube, Deckel', n: 1, l: g('haube_deckel')[1], b: g('haube_deckel')[0], aus: S16, danach: '5 Schraubenlöcher 4 mm, gesenkt' },
+  { id: 'E', name: 'Technikhaube, Seite', n: 1, l: g('haube_seite')[1], b: g('haube_seite')[2], aus: S16, danach: '16 Lüftungslöcher 12 mm' },
+  { id: 'F', name: 'Technikhaube, Front', n: 1, l: g('haube_front')[0], b: g('haube_front')[2], aus: S16, danach: `Ecke unten links ${P.leiste_t + 4} × ${P.leiste_h + 1} mm ausschneiden` },
+  { id: 'G', name: 'Schiene', n: 2, l: g('schiene_links')[0], aus: 'Alu-U-Profil 10 × 10 × 10 × 1 mm', danach: 'entgraten' },
+  { id: 'H', name: 'Halter', n: 8, l: g('halter_1l')[2], aus: 'Alu-U-Profil 10 × 10 × 10 × 1 mm', danach: 'entgraten, je 1 Loch 3,5 mm' },
+  { id: 'K', name: 'Lichtprofil', n: 2, l: g('licht_vorn_links')[0], aus: 'Alu-Eckprofil für LED 16 × 16 mm', danach: 'entgraten, Abdeckung mitkürzen' },
+];
+const c = Object.fromEntries(cut.map(x => [x.id, x])), [PL, PB] = PLATTE;
+const unten = (t, x, w, h) => ({ t, x, y: PB - h, w, h }), rest = c.A.l + KERF; // „unten“: an der vorderen Werkskante
+const platten = [
+  { name: 'Platte 1', teile: [unten('A', 0, c.A.l, c.A.b), unten('D', rest, c.D.b, c.D.l)], text: `Erst quer bei ${c.A.l} mm schneiden. Aus dem Abschnitt den Haubendeckel sägen.` },
+  { name: 'Platte 2', teile: [unten('B', 0, c.B.l, c.B.b), unten('E', c.B.l + KERF, c.E.b, c.E.l)], text: `Erst quer bei ${c.B.l} mm schneiden. Aus dem Abschnitt die Haubenseite sägen.` },
+  { name: 'Platte 3', teile: [...[0, 1, 2, 3].flatMap(i => [{ t: 'C', x: i * (c.C.b + KERF), y: 0, w: c.C.b, h: c.C.l }, unten('C', i * (c.C.b + KERF), c.C.b, c.C.l)]), unten('F', 4 * (c.C.b + KERF), c.F.l, c.F.b)], text: `Vier Streifen von ${c.C.b} mm quer abschneiden. Jeden Streifen von beiden Werkskanten aus auf ${c.C.l} mm teilen, in der Mitte bleiben ${PB - 2 * c.C.l} mm für das Sägeblatt. Danach die Haubenfront.` },
+];
+for (const p of platten) p.teile.forEach((a, i) => {
+  if (a.x < 0 || a.y < 0 || a.x + a.w > PL || a.y + a.h > PB) throw Error(`${p.name}: Teil ${a.t} passt nicht auf die Platte`);
+  for (const b of p.teile.slice(i + 1)) if (a.x < b.x + b.w + KERF && b.x < a.x + a.w + KERF && a.y < b.y + b.h + KERF && b.y < a.y + a.h + KERF) throw Error(`${p.name}: ${a.t} und ${b.t} zu dicht`);
+});
+const reihe = (...ts) => { let x = 0; return ts.map(t => { const r = { t, x, w: c[t].l }; x += c[t].l + KERF; if (x - KERF > STANGE) throw Error('Stange zu kurz'); return r; }); };
+const stangen = [1, 2].map(n => ({ name: `Alu-U-Profil ${n}`, teile: reihe('G', 'H', 'H', 'H', 'H') })).concat([1, 2].map(n => ({ name: `LED-Eckprofil ${n}`, teile: reihe('K') })));
+for (const t of cut) { const n = [...platten, ...stangen].flatMap(p => p.teile).filter(x => x.t === t.id).length; if (n !== t.n) throw Error(`${t.name}: ${n} statt ${t.n} im Schnittplan`); }
+const komma = x => String(x).replace('.', ',');
+fs.writeFileSync('docs/downloads/cutlist.csv', '\ufeff' + [['Teil', 'Bezeichnung', 'Anzahl', 'Länge mm', 'Breite mm', 'Material', 'Danach'], ...cut.map(x => [x.id, x.name, x.n, komma(x.l), x.b ? komma(x.b) : '', x.aus, x.danach])].map(z => z.map(v => `"${v}"`).join(';')).join('\r\n') + '\r\n');
+
 const fuerSeite = t => t?.replace('du hast 3550 mm gemessen', 'gemessen wurden 3550 mm').replace('Die Maße stehen in der Einkaufsliste.', 'Die Maße stehen unter „Bestellmaße“.').replaceAll('ins Modell', 'in den Entwurf').replaceAll('im Modell ein,', 'im Entwurf ein,');
 const zb = [1, 2, 3, 4].map(n => box['zwischenboden_' + n].size);
 const extra = [
@@ -91,7 +121,7 @@ const extra = [
   { name: 'Holzdübel 8 × 30 mm', anzahl: 16 },
 ];
 const daten = {
-  masse: P, scheiben, box: Object.fromEntries(Object.entries(box).map(([k, v]) => [k, v.size])),
+  masse: P, scheiben, cutlist: { teile: cut, platte: PLATTE, stange: STANGE, platten, stangen }, box: Object.fromEntries(Object.entries(box).map(([k, v]) => [k, v.size])),
   vorher: bi.before.map(s => ({ titel: s.title, text: fuerSeite(text(s.note)) })),
   kaufen: [...bi.buy.slice(0, 2).map((b, i) => ({ name: b.name, text: text(b.note), anzahl: [3, 2][i] })), ...extra, ...bi.buy.slice(2).map(b => ({ name: b.name, text: text(b.note), anzahl: b.count }))], werkzeug: bi.tools,
   zuschnitt: [...bi.buy.filter(b => b.step).flatMap(b => [b.step.mark, b.step]).map(s => ({ titel: s.title, text: fuerSeite(text(s.note)) })), ...bi.making.flatMap(m => m.steps).map(s => ({ titel: s.title, text: fuerSeite(text(s.note)) }))],

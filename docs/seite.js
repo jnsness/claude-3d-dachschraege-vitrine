@@ -16,16 +16,6 @@ const mal = a => a.map(zahl).join(' × ') + ' mm';
 tabelle('#t-scheiben', ['Scheibe', 'Breite unten', 'Breite oben', 'Höhe', 'Absatz links / rechts', 'Absatz ab Höhe', 'Aussparung'],
   daten.scheiben.map(s => [s.n + (s.n === 1 ? ' (links)' : s.n === 4 ? ' (rechts)' : ''), s.unten + ' mm', s.oben + ' mm', s.hoehe + ' mm', `${s.links} / ${s.rechts} mm`, s.absatz + ' mm', s.ecke ? `unten links ${s.ecke[0]} × ${s.ecke[1]} mm hoch` : 'keine']));
 tabelle('#t-boeden', ['Boden', 'Breite', 'Tiefe'], [1, 2, 3, 4].map(n => { const [b, t] = daten.box['zwischenboden_' + n]; return [n, zahl(b) + ' mm', zahl(t) + ' mm']; }));
-const B = daten.box, hs = B.haube_seite, hf = B.haube_front, hd = B.haube_deckel;
-tabelle('#t-zuschnitt', ['Teil', 'Anzahl', 'Maß', 'Material'], [
-  ['Bodenplatte', 2, mal([B.boden_links[0], B.boden_links[1]]), 'Möbelbauplatte 16 mm'],
-  ['Stütze', 8, mal([B.stuetze_1l[1], B.stuetze_1l[2]]), 'Möbelbauplatte 16 mm'],
-  ['Technikhaube, Deckel', 1, mal([hd[1], hd[0]]), 'Möbelbauplatte 16 mm'],
-  ['Technikhaube, Seite', 1, mal([hs[1], hs[2]]), 'Möbelbauplatte 16 mm'],
-  ['Technikhaube, Front', 1, mal([hf[0], hf[2]]), 'Möbelbauplatte 16 mm'],
-  ['Schiene', 2, zahl(B.schiene_links[0]) + ' mm', 'Alu-U-Profil'],
-  ['Halter', 8, zahl(B.halter_1l[2]) + ' mm', 'Alu-U-Profil'],
-  ['Lichtprofil', 2, zahl(B.licht_vorn_links[0]) + ' mm', 'Alu-Eckprofil']]);
 const NS = 'http://www.w3.org/2000/svg', svg = (t, a, text) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; return e; };
 for (const s of daten.scheiben) {
   const H = s.hoehe, b = svg('svg', { viewBox: `-20 -60 1030 ${H + 125}`, role: 'img', 'aria-label': `Zeichnung Scheibe ${s.n}` });
@@ -41,6 +31,35 @@ for (const s of daten.scheiben) {
   if (s.ecke) t(s.ecke[0] + 10, H - 26, `${s.ecke[0]} × ${s.ecke[1]} frei`, 'start');
   $('#zeichnungen').append(el('figure', null, el('figcaption', `Scheibe ${s.n}`), b));
 }
+// Cutlist mit Haken und Schnittplan
+const cl = daten.cutlist, merk = 'vitrine-cutlist';
+let fertig = {}; try { fertig = JSON.parse(localStorage.getItem(merk)) ?? {}; } catch {}
+tabelle('#t-zuschnitt', ['Fertig', 'Teil', 'Bezeichnung', 'Anzahl', 'Länge × Breite', 'Material', 'Danach'], cl.teile.map(t => ['', t.id, t.name, t.n, mal(t.b ? [t.l, t.b] : [t.l]), t.aus, t.danach]));
+$$('#t-zuschnitt tbody tr').forEach((z, i) => {
+  const t = cl.teile[i], h = Object.assign(el('input'), { type: 'checkbox', checked: !!fertig[t.id] }); h.setAttribute('aria-label', `${t.name} fertig`);
+  h.onchange = () => { fertig[t.id] = h.checked; try { localStorage.setItem(merk, JSON.stringify(fertig)); } catch {} };
+  z.cells[0].append(h); z.cells[1].className = 'kennung';
+});
+const plan = (ziel, p, L, B, text) => {
+  const platte = B > 100, rand = platte ? 60 : 50, b = svg('svg', { viewBox: `-6 -${rand} ${L + 12} ${B + rand + 14}`, role: 'img', 'aria-label': 'Schnittplan ' + p.name });
+  const t = (x, y, s, k) => b.append(svg('text', { x, y, 'text-anchor': 'middle', class: k ?? '' }, s));
+  b.append(svg('rect', { x: 0, y: 0, width: L, height: B, class: 'rest' }));
+  for (const { t: id, x, y = 0, w, h = B } of p.teile) {
+    b.append(svg('rect', { x, y, width: w, height: h, class: 'stueck' }));
+    const m = x + w / 2 - (platte && w < 150 ? 17 : 0), q = y + h / 2;
+    if (platte) { t(m, q - 4, id, 'gross'); t(m, q + 40, zahl(w)); if (id !== 'F') b.append(svg('path', { d: `M${x} ${y || h === B ? y + h : 0}h${w}`, class: 'kante' })); const s = svg('text', { x: 0, y: 0, 'text-anchor': 'middle', transform: `translate(${x + w - 8} ${q}) rotate(-90)` }, zahl(h)); b.append(s); }
+    else if (w > 200) t(m, B - 14, `${id}: ${zahl(w)}`);
+  }
+  const halter = p.teile.filter(x => x.t === 'H'); if (halter.length) t(halter[1].x + 26, -14, `${halter.length} × H: ${zahl(halter[0].w)}`);
+  if (platte) { // Schnittlinien von links gemessen
+    for (const x of new Set(p.teile.map(q => q.x + q.w))) t(Math.min(x, L - 50), -18, zahl(x));
+  }
+  $(ziel).append(el('figure', null, el('figcaption', p.name), (d => (d.className = 'tabelle', d))(el('div', null, b)), ...(text ? [el('p', text)] : [])));
+};
+for (const p of cl.platten) plan('#platten', p, ...cl.platte, p.text);
+for (const p of cl.stangen) plan('#stangen', p, cl.stange, 60);
+$('#cut-druck').onclick = () => { document.body.classList.add('nur-cutlist'); print(); };
+addEventListener('afterprint', () => document.body.classList.remove('nur-cutlist'));
 for (const k of daten.kaufen) $('#l-kaufen').append(el('li', null, el('strong', (k.anzahl ? k.anzahl + ' × ' : '') + k.name), ...(k.text ? [el('br'), el('span', k.text)] : [])));
 for (const w of daten.werkzeug) $('#l-werkzeug').append(el('li', w));
 const eintrag = (s, i) => { const li = el('li', null, el('strong', s.titel)); if (i != null) { const k = el('button', 'Im Modell zeigen'); k.onclick = () => { zeigeSchritt(i); $('#modell').scrollIntoView(); }; li.append(k); } li.append(el('p', s.text)); return li; };

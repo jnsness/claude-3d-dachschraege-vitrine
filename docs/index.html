@@ -13,7 +13,7 @@
   <h1>Vitrine unter der Dachschräge</h1>
   <p>Ein beleuchteter Schaukasten für Retro-Konsolen im Kniestock, 3,58 m breit. Zum Ansehen, Nachbauen und Herunterladen.</p>
 </header>
-<nav aria-label="Inhalt"><a href="#modell">3D-Modell</a><a href="#masse">Bestellmaße</a><a href="#zuschnitt">Zuschnitt</a><a href="#einkauf">Einkauf</a><a href="#anleitung">Anleitung</a><a href="#dateien">Dateien</a></nav>
+<nav aria-label="Inhalt"><a href="#modell">3D-Modell</a><a href="#masse">Bestellmaße</a><a href="#zuschnitt">Cutlist</a><a href="#einkauf">Einkauf</a><a href="#anleitung">Anleitung</a><a href="#dateien">Dateien</a></nav>
 
 <section id="modell" class="modell">
   <div id="buehne"><canvas id="bild" aria-label="Drehbares 3D-Modell der Vitrine"></canvas><p id="status" role="status">Modell wird geladen …</p><output id="teil" hidden></output></div>
@@ -44,7 +44,19 @@
     <p>Acrylglas XT klar, 10 mm, rechteckig, Kanten poliert.</p>
     <div class="tabelle"><table id="t-boeden"></table></div>
   </section>
-  <section id="zuschnitt"><h2>Zuschnitt</h2><div class="tabelle"><table id="t-zuschnitt"></table></div><ol id="l-zuschnitt" class="schritte"></ol></section>
+  <section id="zuschnitt"><h2>Cutlist</h2>
+    <p>Alle Teile, die du selbst sägst. Haken bleiben in diesem Browser gespeichert. Die Acrylteile kommen fertig zugeschnitten und stehen unter <a href="#masse">Bestellmaße</a>.</p>
+    <p class="wichtig"><strong>Vorläufig,</strong> bis die Nische nachgemessen ist. Miss auch jede gekaufte Platte nach, bevor du sägst.</p>
+    <p class="knoepfe"><button id="cut-druck">Cutlist drucken</button> <a href="downloads/cutlist.csv" download>Als Tabelle herunterladen (CSV)</a></p>
+    <div class="tabelle"><table id="t-zuschnitt"></table></div>
+    <h3>Schnittplan</h3>
+    <p>Drei Platten mit 2000 × 500 × 16 mm, dazwischen je 3 mm für das Sägeblatt. Die braune Linie ist die Werkskante, die am fertigen Teil nach vorn zeigt. Die Zahlen über der Platte sind die Schnittmaße ab der linken Kante, alles in mm.</p>
+    <div id="platten"></div>
+    <h3>Profile</h3>
+    <p>Je Stange 2000 mm.</p>
+    <div id="stangen"></div>
+    <h3>So geht es</h3>
+    <ol id="l-zuschnitt" class="schritte"></ol></section>
   <section id="einkauf"><h2>Einkauf</h2><ul id="l-kaufen" class="liste"></ul><h3>Werkzeug</h3><ul id="l-werkzeug"></ul></section>
   <section id="anleitung"><h2>Anleitung</h2><h3>Vorher</h3><ol id="l-vorher" class="schritte"></ol><h3>Zusammenbau</h3><ol id="l-schritte" class="schritte"></ol></section>
   <section id="sicherheit"><h2>Grenzen des Entwurfs</h2>
@@ -61,6 +73,7 @@
       <li><a href="downloads/vitrine.stl" download>vitrine.stl</a> <span>ganzes Modell als Netz, in mm</span></li>
       <li><a href="modell.glb" download>modell.glb</a> <span>farbiges Modell für 3D-Betrachter und Blender</span></li>
       <li><a href="downloads/scheibe-1.dxf" download>Scheibe 1</a>, <a href="downloads/scheibe-2.dxf" download>2</a>, <a href="downloads/scheibe-3.dxf" download>3</a>, <a href="downloads/scheibe-4.dxf" download>4</a> <span>Umrisse als DXF in mm, für den Zuschnitt</span></li>
+      <li><a href="downloads/cutlist.csv" download>cutlist.csv</a> <span>alle Zuschnitte als Tabelle, zum Beispiel für Excel</span></li>
       <li><a href="downloads/schablonen-technikhaube.pdf">schablonen-technikhaube.pdf</a> <span>Bohrschablonen in Originalgröße, mit 100 % drucken (Text englisch)</span></li>
     </ul></section>
 </main>

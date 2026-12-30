@@ -80,6 +80,286 @@
    "pfad": "M0 555L883 555L883 217L818 217A5 5 0 0 1 813 212L813 0L61 0L61 212A5 5 0 0 1 56 217L0 217Z"
   }
  ],
+ "cutlist": {
+  "teile": [
+   {
+    "id": "A",
+    "name": "Bodenplatte links",
+    "n": 1,
+    "l": 1768,
+    "b": 500,
+    "aus": "Möbelbauplatte 16 mm",
+    "danach": "8 Dübellöcher 8 mm, 10 mm tief"
+   },
+   {
+    "id": "B",
+    "name": "Bodenplatte rechts",
+    "n": 1,
+    "l": 1768,
+    "b": 500,
+    "aus": "Möbelbauplatte 16 mm",
+    "danach": "8 Dübellöcher 8 mm, 10 mm tief"
+   },
+   {
+    "id": "C",
+    "name": "Stütze",
+    "n": 8,
+    "l": 248,
+    "b": 160,
+    "aus": "Möbelbauplatte 16 mm",
+    "danach": "je 2 Dübellöcher 8 mm, 22 mm tief"
+   },
+   {
+    "id": "D",
+    "name": "Technikhaube, Deckel",
+    "n": 1,
+    "l": 260,
+    "b": 127,
+    "aus": "Möbelbauplatte 16 mm",
+    "danach": "5 Schraubenlöcher 4 mm, gesenkt"
+   },
+   {
+    "id": "E",
+    "name": "Technikhaube, Seite",
+    "n": 1,
+    "l": 260,
+    "b": 110,
+    "aus": "Möbelbauplatte 16 mm",
+    "danach": "16 Lüftungslöcher 12 mm"
+   },
+   {
+    "id": "F",
+    "name": "Technikhaube, Front",
+    "n": 1,
+    "l": 111,
+    "b": 110,
+    "aus": "Möbelbauplatte 16 mm",
+    "danach": "Ecke unten links 24 × 66 mm ausschneiden"
+   },
+   {
+    "id": "G",
+    "name": "Schiene",
+    "n": 2,
+    "l": 1760,
+    "aus": "Alu-U-Profil 10 × 10 × 10 × 1 mm",
+    "danach": "entgraten"
+   },
+   {
+    "id": "H",
+    "name": "Halter",
+    "n": 8,
+    "l": 25,
+    "aus": "Alu-U-Profil 10 × 10 × 10 × 1 mm",
+    "danach": "entgraten, je 1 Loch 3,5 mm"
+   },
+   {
+    "id": "K",
+    "name": "Lichtprofil",
+    "n": 2,
+    "l": 1760,
+    "aus": "Alu-Eckprofil für LED 16 × 16 mm",
+    "danach": "entgraten, Abdeckung mitkürzen"
+   }
+  ],
+  "platte": [
+   2000,
+   500
+  ],
+  "stange": 2000,
+  "platten": [
+   {
+    "name": "Platte 1",
+    "teile": [
+     {
+      "t": "A",
+      "x": 0,
+      "y": 0,
+      "w": 1768,
+      "h": 500
+     },
+     {
+      "t": "D",
+      "x": 1771,
+      "y": 240,
+      "w": 127,
+      "h": 260
+     }
+    ],
+    "text": "Erst quer bei 1768 mm schneiden. Aus dem Abschnitt den Haubendeckel sägen."
+   },
+   {
+    "name": "Platte 2",
+    "teile": [
+     {
+      "t": "B",
+      "x": 0,
+      "y": 0,
+      "w": 1768,
+      "h": 500
+     },
+     {
+      "t": "E",
+      "x": 1771,
+      "y": 240,
+      "w": 110,
+      "h": 260
+     }
+    ],
+    "text": "Erst quer bei 1768 mm schneiden. Aus dem Abschnitt die Haubenseite sägen."
+   },
+   {
+    "name": "Platte 3",
+    "teile": [
+     {
+      "t": "C",
+      "x": 0,
+      "y": 0,
+      "w": 160,
+      "h": 248
+     },
+     {
+      "t": "C",
+      "x": 0,
+      "y": 252,
+      "w": 160,
+      "h": 248
+     },
+     {
+      "t": "C",
+      "x": 163,
+      "y": 0,
+      "w": 160,
+      "h": 248
+     },
+     {
+      "t": "C",
+      "x": 163,
+      "y": 252,
+      "w": 160,
+      "h": 248
+     },
+     {
+      "t": "C",
+      "x": 326,
+      "y": 0,
+      "w": 160,
+      "h": 248
+     },
+     {
+      "t": "C",
+      "x": 326,
+      "y": 252,
+      "w": 160,
+      "h": 248
+     },
+     {
+      "t": "C",
+      "x": 489,
+      "y": 0,
+      "w": 160,
+      "h": 248
+     },
+     {
+      "t": "C",
+      "x": 489,
+      "y": 252,
+      "w": 160,
+      "h": 248
+     },
+     {
+      "t": "F",
+      "x": 652,
+      "y": 390,
+      "w": 111,
+      "h": 110
+     }
+    ],
+    "text": "Vier Streifen von 160 mm quer abschneiden. Jeden Streifen von beiden Werkskanten aus auf 248 mm teilen, in der Mitte bleiben 4 mm für das Sägeblatt. Danach die Haubenfront."
+   }
+  ],
+  "stangen": [
+   {
+    "name": "Alu-U-Profil 1",
+    "teile": [
+     {
+      "t": "G",
+      "x": 0,
+      "w": 1760
+     },
+     {
+      "t": "H",
+      "x": 1763,
+      "w": 25
+     },
+     {
+      "t": "H",
+      "x": 1791,
+      "w": 25
+     },
+     {
+      "t": "H",
+      "x": 1819,
+      "w": 25
+     },
+     {
+      "t": "H",
+      "x": 1847,
+      "w": 25
+     }
+    ]
+   },
+   {
+    "name": "Alu-U-Profil 2",
+    "teile": [
+     {
+      "t": "G",
+      "x": 0,
+      "w": 1760
+     },
+     {
+      "t": "H",
+      "x": 1763,
+      "w": 25
+     },
+     {
+      "t": "H",
+      "x": 1791,
+      "w": 25
+     },
+     {
+      "t": "H",
+      "x": 1819,
+      "w": 25
+     },
+     {
+      "t": "H",
+      "x": 1847,
+      "w": 25
+     }
+    ]
+   },
+   {
+    "name": "LED-Eckprofil 1",
+    "teile": [
+     {
+      "t": "K",
+      "x": 0,
+      "w": 1760
+     }
+    ]
+   },
+   {
+    "name": "LED-Eckprofil 2",
+    "teile": [
+     {
+      "t": "K",
+      "x": 0,
+      "w": 1760
+     }
+    ]
+   }
+  ]
+ },
  "box": {
   "wand_links": [
    20,

@@ -33,6 +33,11 @@ figcaption{font-weight:600}svg{display:block;width:100%;height:auto}svg text{fon
 .schritte{padding-left:1.6rem}.schritte li{margin:0 0 1.1rem;padding-left:.3rem}.schritte strong{margin-right:.7rem}
 .schritte p{margin:.2rem 0;white-space:pre-line}.schritte button{font-size:.85rem;min-height:0;padding:.1rem .6rem}
 footer{margin-top:3rem;padding-bottom:2rem;color:var(--leise);font-size:.9rem}
+#platten,#stangen{display:grid;gap:1rem}#platten svg,#stangen svg{min-width:46rem}
+#zuschnitt figure{min-width:0}#zuschnitt svg text{font-size:32px}#zuschnitt svg .gross{font-size:52px;font-weight:700}
+.rest{fill:#ece8df;stroke:#8f887b;stroke-width:3;stroke-dasharray:14 10}.stueck{fill:#fff;stroke:#25231f;stroke-width:3}.kante{stroke:#8a4b1f;stroke-width:12}
+#t-zuschnitt td:last-child{white-space:normal;min-width:13rem}#zuschnitt th,#zuschnitt td{padding-right:1rem}#zuschnitt #platten svg text:not(.gross){font-size:30px}
+.kennung{font-weight:700}#t-zuschnitt input{width:1.2rem;height:1.2rem}.knoepfe{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 @media(max-width:40rem){#buehne{height:56vh}#schrittname{min-width:0;flex:1}.bau{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{nav,.modell,button{display:none!important}body{background:#fff;font-size:11pt}figure,li{break-inside:avoid}#zeichnungen{grid-template-columns:1fr 1fr}}
+@media print{nav,.modell,button{display:none!important}body{background:#fff;font-size:11pt}figure,li,tr{break-inside:avoid}.nur-cutlist :is(header,footer,main>section:not(#zuschnitt)){display:none}#platten svg,#stangen svg{min-width:0}th,td{white-space:normal;padding-right:.6rem}*{print-color-adjust:exact}#zeichnungen{grid-template-columns:1fr 1fr}}
